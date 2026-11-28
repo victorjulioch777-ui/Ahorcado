@@ -3,9 +3,9 @@
 
 .data
 
-;--------------------
+;====================
 ;1. Mensajes y textos
-;--------------------                     
+;====================
 
 mensajeAcierto DB 0Dh, 0Ah, "Letra correcta!$"
 mensajeError DB 0Dh, 0Ah, "Letra incorrecta!$"
@@ -21,7 +21,7 @@ mensajeNinguna DB "Ninguna$"
 mensajeRevelar DB 0Dh, 0Ah, "La palabra era: $"
 
 mensajeTitulo DB "=========== AHORCADO ===========$"
-              
+
 dibujo0 DB 0Dh, 0Ah
         DB "    +-------+", 0Dh, 0Ah
         DB "    |       |", 0Dh, 0Ah
@@ -30,7 +30,7 @@ dibujo0 DB 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "=============", 0Dh, 0Ah, "$"
-        
+
 dibujo1 DB 0Dh, 0Ah
         DB "    +-------+", 0Dh, 0Ah
         DB "    |       |", 0Dh, 0Ah
@@ -39,7 +39,7 @@ dibujo1 DB 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "=============", 0Dh, 0Ah, "$"
-        
+
 dibujo2 DB 0Dh, 0Ah
         DB "    +-------+", 0Dh, 0Ah
         DB "    |       |", 0Dh, 0Ah
@@ -48,7 +48,7 @@ dibujo2 DB 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "=============", 0Dh, 0Ah, "$"
-        
+
 dibujo3 DB 0Dh, 0Ah
         DB "    +-------+", 0Dh, 0Ah
         DB "    |       |", 0Dh, 0Ah
@@ -57,7 +57,7 @@ dibujo3 DB 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "=============", 0Dh, 0Ah, "$"
-        
+
 dibujo4 DB 0Dh, 0Ah
         DB "    +-------+", 0Dh, 0Ah
         DB "    |       |", 0Dh, 0Ah
@@ -66,7 +66,7 @@ dibujo4 DB 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "=============", 0Dh, 0Ah, "$"
-        
+
 dibujo5 DB 0Dh, 0Ah
         DB "    +-------+", 0Dh, 0Ah
         DB "    |       |", 0Dh, 0Ah
@@ -75,7 +75,7 @@ dibujo5 DB 0Dh, 0Ah
         DB "   /        |", 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "=============", 0Dh, 0Ah, "$"
-        
+
 dibujo6 DB 0Dh, 0Ah
         DB "    +-------+", 0Dh, 0Ah
         DB "    |       |", 0Dh, 0Ah
@@ -84,7 +84,7 @@ dibujo6 DB 0Dh, 0Ah
         DB "   / \      |", 0Dh, 0Ah
         DB "            |", 0Dh, 0Ah
         DB "=============", 0Dh, 0Ah, "$"
-        
+
 mensajeVictoriaFinal DB 0Dh, 0Ah
                      DB "========== HAS GANADO! ==========$"
 
@@ -93,7 +93,7 @@ mensajeDerrotaFinal DB 0Dh, 0Ah
 
 mensajeLeyenda DB 0Dh, 0Ah
                DB "Verde: Correcta | Rojo: Incorrecta", "$"
-               
+
 mensajeMenu DB 0Dh, 0Ah
             DB "Seleccione la modalidad:", 0Dh, 0Ah
             DB "1. Maquina vs Jugador", 0Dh, 0Ah
@@ -165,10 +165,8 @@ mensajeSinPalabras DB 0Dh, 0Ah
 mensajeBancoAgotado DB 0Dh, 0Ah
                     DB "Ha utilizado todas las palabras", 0Dh, 0Ah
                     DB "del banco de palabras.$"
-                    
-;================================
+
 ; MENSAJES DE MULTIJUGADOR
-;================================
 
 mensajeTurnoSecreto DB 0Dh, 0Ah
                     DB "Jugador que escribe: $"
@@ -205,10 +203,8 @@ mensajeFinRondas DB 0Dh, 0Ah
                  DB "================================", 0Dh, 0Ah
                  DB "      PARTIDA FINALIZADA        ", 0Dh, 0Ah
                  DB "================================", 0Dh, 0Ah, "$"
-                 
-;================================
+
 ; MENSAJES DE PUNTUACION
-;================================
 
 mensajePuntaje DB 0Dh, 0Ah
                DB "Puntaje acumulado: $"
@@ -218,10 +214,8 @@ mensajePuntosRonda DB 0Dh, 0Ah
 
 mensajePalabrasAdivinadas DB 0Dh, 0Ah
                          DB "Palabras adivinadas: $"
-                         
-;================================
+
 ; MENSAJES DE COMODINES
-;================================
 
 mensajeComodines DB 0Dh, 0Ah
                  DB "Comodines disponibles: $"
@@ -239,9 +233,7 @@ mensajeComodinBloqueado DB 0Dh, 0Ah
                         DB "Solo falta una letra distinta.", 0Dh, 0Ah
                         DB "No puede utilizar el comodin.$"
 
-;================================
 ; MENSAJES DEL MENU DE ACCIONES
-;================================
 
 mensajeConfirmarRendicion DB 0Dh, 0Ah
                          DB "Desea rendirse?$"
@@ -261,9 +253,7 @@ mensajeRendicion DB 0Dh, 0Ah
 mensajeGanadorRendicion DB 0Dh, 0Ah
                        DB "Ganador por rendicion: $"
 
-;================================
 ; MENSAJES DE ESTADISTICAS FINALES
-;================================
 
 mensajeEstadisticasFinales DB "================================", 0Dh, 0Ah
                           DB "     ESTADISTICAS FINALES       ", 0Dh, 0Ah
@@ -291,32 +281,30 @@ mensajeHistorialFinal DB 0Dh, 0Ah, 0Dh, 0Ah
 mensajeRondaHistorial DB 0Dh, 0Ah, "Ronda completada $"
 textoSeparadorErrores DB ": $"
 
-;-----------------------------                     
+;=============================
 ;2. Variables de los jugadores
-;-----------------------------
+;=============================
 
 letraJugador DB 0
 
 nickname1 DB 12, 0, 12 DUP(0)
 nickname2 DB 12, 0, 12 DUP(0)
 
-modalidad DB 0
-dificultad DB 0
-categoria DB 0
+modalidad DB 0 ; 1 = maquina, 2 = multijugador.
+dificultad DB 0 ; Nivel de dificultad seleccionado.
+categoria DB 0 ; Categoria seleccionada.
 
-jugadorActual DB 1
-jugadorSecreto DB 1
+jugadorActual DB 1 ; Jugador que intenta adivinar.
+jugadorSecreto DB 1 ; Jugador que propone la palabra.
 
-cantidadRondas DB 1
-rondaActual DB 1
+cantidadRondas DB 1 ; Numero de rondas configuradas.
+rondaActual DB 1 ; Numero de ronda en curso.
 
-;------------------------
+;========================
 ;3. Palabras y categorias
-;------------------------
+;========================
 
-; Cada espacio admite 12 letras y un terminador cero.
-; El contenido se obtiene exclusivamente de los TXT al iniciar.
-; Se conservan los nombres y el orden de tablaPalabras.
+; Cada palabra ocupa hasta 12 letras y un cero final.
 
 ; Facil
 animal1 DB 13 DUP(0)
@@ -334,9 +322,7 @@ animal8 DB 13 DUP(0)
 animal9 DB 13 DUP(0)
 
 
-;================================
 ; CATEGORIA 2: PAISES
-;================================
 
 ; Facil
 pais1 DB 13 DUP(0)
@@ -354,9 +340,7 @@ pais8 DB 13 DUP(0)
 pais9 DB 13 DUP(0)
 
 
-;================================
 ; CATEGORIA 3: COMPUTACION
-;================================
 
 ; Facil
 computacion1 DB 13 DUP(0)
@@ -406,24 +390,24 @@ tablaPalabras DW OFFSET animal1
 ; Palabra que observa el jugador
 palabraVisible DB 20 DUP('_'), '$'
 ; Palabra ingresada por un jugador
-palabraSecreta DB 21 DUP(0)                                                                                                                                                         
+palabraSecreta DB 21 DUP(0)
 
-;----------------------
-;4. Variables del juego   
-;----------------------  
+;======================
+;4. Variables del juego
+;======================
 
 encontro db 0       ;0 = no encontrado y 1 = encontrado
 errores db 0 ;Cantidad de errores del jugador
-letrasUsadas db 26 dup(0)
-cantidadUsadas db 0
-longitudPalabra db 0
-palabraActual dw 0
-numeroPalabra db 0
-estadoTurno db 0
+letrasUsadas db 26 dup(0) ; Letras propuestas durante la ronda.
+cantidadUsadas db 0 ; Cantidad de letras almacenadas.
+longitudPalabra db 0 ; Longitud de la palabra actual.
+palabraActual dw 0 ; Offset de la palabra que se debe adivinar.
+numeroPalabra db 0 ; Indice de la palabra seleccionada.
+estadoTurno db 0 ; Estado del ultimo intento o accion.
 
 ; Control de palabras utilizadas
-palabrasUtilizadas DB 27 DUP(0)
-totalPalabrasUsadas DB 0
+palabrasUtilizadas DB 27 DUP(0) ; Marcas de las 27 palabras ya seleccionadas.
+totalPalabrasUsadas DB 0 ; Cantidad de palabras seleccionadas durante la ejecucion.
 
 ; Control de nuevas partidas
 continuarPartida DB 0
@@ -432,23 +416,21 @@ continuarPartida DB 0
 longitudSecreta DB 0
 entradaSecretaInvalida DB 0
 
-;================================
 ; VARIABLES DE COMODINES
-;================================
 
-comodinesDisponibles DB 2
-comodinesUsados DB 0
+comodinesDisponibles DB 2 ; Pistas restantes en la ronda.
+comodinesUsados DB 0 ; Pistas utilizadas en la ronda.
 
 ; Letras distintas aun ocultas
 letrasOcultas DB 26 DUP(0)
 cantidadOcultas DB 0
 
 ; Letra seleccionada por el comodin
-letraComodin DB 0 
+letraComodin DB 0
 
-;----------------------------
+;============================
 ;5. Puntuacion y estadisticas
-;---------------------------- 
+;============================
 
 ; Puntajes acumulados
 puntajeJugador1 DW 0
@@ -471,9 +453,9 @@ erroresTotales2 DW 0
 
 ; Resultado de la ronda
 victoriaRonda DB 0
-resultadoRegistrado DB 0
-rendicionRonda DB 0
-ganadorRonda DB 0
+resultadoRegistrado DB 0 ; Evita contabilizar dos veces una ronda.
+rendicionRonda DB 0 ; Indica si la ronda termino por rendicion.
+ganadorRonda DB 0 ; Identifica al ganador de la ronda.
 
 ; Ultimo resultado contra la maquina, conservado entre rondas
 ; 0 = sin rondas, 1 = victoria, 2 = derrota, 3 = rendicion
@@ -487,18 +469,12 @@ victoriasRendicion2 DB 0
 historialErrores1 DB 27 DUP(0)
 historialErrores2 DB 27 DUP(0)
 
-; Terminador pendiente antes de otra entrada: 0 = ninguno,
-; 1 = CR/LF opcional tras tecla inmediata, 2 = solo LF tras CR.
-; No vaciar otras teclas ni esperar un terminador aun no pulsado.
+; Controla CR/LF pendientes sin descartar otras teclas.
 terminadorPendiente DB 0
 
-;================================
 ; VARIABLES DE ARCHIVOS EXTERNOS
-;================================
 
-; Rutas absolutas DOS, nombres 8.3 y terminador cero (ASCIZ).
-; En Emu8086 A:\ corresponde a <instalacion>\vdrive\a\.
-; Ejemplo: C:\emu8086\vdrive\a\ANIM_F.TXT.
+; Rutas DOS de los TXT en la unidad virtual A, terminadas en cero.
 archivoAnimalesFacil DB "A:\ANIM_F.TXT", 0
 archivoAnimalesIntermedio DB "A:\ANIM_I.TXT", 0
 archivoAnimalesDificil DB "A:\ANIM_D.TXT", 0
@@ -524,20 +500,16 @@ longitudesMinimasArchivo DB 4, 6, 9, 4, 6, 9, 4, 6, 9
 longitudesMaximasArchivo DB 5, 8, 12, 5, 8, 12, 5, 8, 12
 longitudMinimaArchivo DB 0
 longitudMaximaArchivo DB 0
-nombreArchivoActual DW 0
-indiceTablaArchivo DW 0
-manejadorArchivo DW 0
-archivoAbierto DB 0
-bytesArchivo DW 0
-tamanoArchivo DW 0
+nombreArchivoActual DW 0 ; Offset de la ruta del TXT actual.
+indiceTablaArchivo DW 0 ; Desplazamiento de las tres entradas en tablaPalabras.
+manejadorArchivo DW 0 ; Identificador DOS del archivo abierto.
+archivoAbierto DB 0 ; Indica si existe un manejador pendiente de cierre.
+bytesArchivo DW 0 ; Cantidad de bytes leidos.
+tamanoArchivo DW 0 ; Tamano medido del TXT.
 motivoErrorArchivo DW 0
 codigoErrorArchivo DW 0
 
-; Maximo valido: 3 * (12 letras + CR + LF) = 42 bytes.
-; Se conserva la reserva de 43 bytes; se escriben como maximo 42.
-; El tamano real se obtiene con AH = 42h y limita cada lectura.
-; Nunca se pide leer mas alla del EOF: Emu8086 4.05 puede contar un
-; byte NUL adicional cuando CX supera los bytes restantes.
+; El TXT admite hasta 42 bytes; se mide antes de leer.
 bufferArchivo DB 43 DUP(0)
 
 mensajeInicioCarga DB 0Dh, 0Ah, "Cargando banco de palabras: $"
@@ -558,8 +530,9 @@ mensajeCargaCancelada DB 0Dh, 0Ah, "Carga cancelada. Corrija los TXT y ejecute d
 
 .code
 
+; Inicializa los datos, carga el banco y controla el flujo principal.
 main proc
-    ;Inicializar el segmento de datos                                                                                                                                              
+    ;Inicializar el segmento de datos
     mov ax, @data
     mov ds, ax
 
@@ -567,7 +540,7 @@ main proc
     ; No se llega al menu con un banco vacio, parcial o invalido.
     lea dx, mensajeInicioCarga
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
     call cargarBancoPalabras
     jnc bancoPalabrasCargado
 
@@ -576,9 +549,11 @@ main proc
     mov ax, 4C01h
     int 21h
 
+; Continua cuando el banco de palabras esta listo.
     bancoPalabrasCargado:
 
-    
+
+; Solicita los datos de una nueva partida.
     configurarNuevaPartida:
 
         call configurarJuego
@@ -588,168 +563,184 @@ main proc
 
         jmp salirJuego
 
+; Decide la modalidad y comienza la partida.
     iniciarPartida:
 
         ; Determinar modalidad de juego
         cmp modalidad, 2
         je iniciarRondaMultijugador
-    
+
         ; Modalidad maquina vs jugador
         cmp totalPalabrasUsadas, 27
         jne buscarNuevaPalabra
-    
+
         jmp bancoAgotado
-    
+
+; Busca nueva palabra.
     buscarNuevaPalabra:
-    
+
         call seleccionarPalabra
         jc grupoAgotado
-    
+
         call reiniciarPartida
-    
+
         jmp nuevoIntento
-    
+
+; Solicita otra categoria o dificultad cuando no quedan palabras.
     grupoAgotado:
-    
+
         call limpiarPantalla
         call mostrarTitulo
-    
+
         lea dx, mensajeSinPalabras
         mov ah, 09h
-        int 21h
-    
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         call esperarTecla
-    
+
         call seleccionarDificultad
         call seleccionarCategoria
-    
+
         jmp iniciarPartida
-    
+
+; Inicia ronda multijugador.
     iniciarRondaMultijugador:
-    
+
         call ingresarPalabraSecreta
-    
+
         call reiniciarPartida
-    
+
         call entregarTurno
-    
+
         jmp nuevoIntento
-    
+
+; Actualiza la pantalla y solicita otra jugada.
     nuevoIntento:
 
         call limpiarPantalla
         call mostrarTitulo
-    
+
         call mostrarJugador
         call mostrarNivel
         call mostrarCategoria
         call mostrarRonda
         call mostrarPuntaje
-    
+
         call mostrarDibujo
         call mostrarPalabra
         call mostrarIntentos
         call mostrarComodines
         call mostrarHistorial
-    
+
         mov si, 0
         mov encontro, 0
-    
-        jmp mostrarEstadoTurno  
-    
+
+        jmp mostrarEstadoTurno
+
+; Muestra estado turno.
     mostrarEstadoTurno:
 
         cmp estadoTurno, 1
         je estadoAcierto
-    
+
         cmp estadoTurno, 2
         je estadoError
-    
+
         cmp estadoTurno, 3
         je estadoRepetida
-    
+
         cmp estadoTurno, 4
         je estadoInvalido
-    
+
         cmp estadoTurno, 5
         je estadoComodin
-    
+
         cmp estadoTurno, 6
         je estadoSinComodines
-    
+
         cmp estadoTurno, 7
         je estadoComodinBloqueado
-    
+
         jmp solicitarLetra
-    
+
+; Prepara mensaje de acierto.
     estadoAcierto:
-    
+
         lea dx, mensajeAcierto
         jmp imprimirEstado
-    
+
+; Prepara mensaje de error.
     estadoError:
-    
+
         lea dx, mensajeError
         jmp imprimirEstado
-    
+
+; Prepara mensaje de repetida.
     estadoRepetida:
-    
+
         lea dx, mensajeRepetida
         jmp imprimirEstado
-    
+
+; Prepara mensaje de invalido.
     estadoInvalido:
-    
+
         lea dx, mensajeInvalido
         jmp imprimirEstado
-    
+
+; Prepara mensaje de comodin.
     estadoComodin:
-    
+
         lea dx, mensajeComodinUsado
         mov ah, 09h
-        int 21h
-    
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         mov dl, letraComodin
         mov ah, 02h
-        int 21h
-    
+        int 21h ; DOS: imprime el caracter de DL.
+
         jmp solicitarLetra
-    
+
+; Prepara mensaje de sin comodines.
     estadoSinComodines:
-    
+
         lea dx, mensajeSinComodines
         jmp imprimirEstado
-    
+
+; Prepara mensaje de comodin bloqueado.
     estadoComodinBloqueado:
-    
+
         lea dx, mensajeComodinBloqueado
-    
+
+; Imprime estado.
     imprimirEstado:
-    
+
         mov ah, 09h
-        int 21h
-    
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         jmp solicitarLetra
-    
+
+; Solicita letra.
     solicitarLetra:
-    
+
         ; Mostrar menu de acciones
         call mostrarMenuAcciones
-    
+
         ; Solicitar entrada
         lea dx, mensajeIngresar
         mov ah, 09h
-        int 21h
-    
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         call leerOpcionTeclado
-    
+
         ; Comprobar si solicita comodin
         cmp al, '1'
         jne comprobarRendicion
-    
+
         call utilizarComodin
-        
+
         jmp nuevoIntento
 
+; Comprueba rendicion.
     comprobarRendicion:
 
         cmp al, '2'
@@ -761,12 +752,14 @@ main proc
 
         jmp nuevoIntento
 
+; Acepta rendicion.
     aceptarRendicion:
 
         call rendirse
 
         jmp finPartida
 
+; Comprueba reinicio.
     comprobarReinicio:
 
         cmp al, '3'
@@ -778,12 +771,14 @@ main proc
 
         jmp nuevoIntento
 
+; Acepta reinicio.
     aceptarReinicio:
 
         call reiniciarJuego
 
         jmp configurarNuevaPartida
 
+; Comprueba salida.
     comprobarSalida:
 
         cmp al, '4'
@@ -795,216 +790,232 @@ main proc
 
         jmp nuevoIntento
 
+; Acepta salida.
     aceptarSalida:
 
         jmp salirJuego
-        
+
+; Procesa letra normal.
     procesarLetraNormal:
 
         ; Convertir minusculas a mayusculas
         cmp al, 'a'
-        
+
         jb guardarCaracter
-    
+
         cmp al, 'z'
         ja guardarCaracter
-    
+
         sub al, 20h
-    
+
+; Guarda caracter.
     guardarCaracter:
-    
+
         ; Validar el caracter ingresado
         cmp al, 'A'
         jb caracterInvalido
-    
+
         cmp al, 'Z'
         ja caracterInvalido
-    
+
         ; Guardar la letra validada
         mov letraJugador, al
-    
+
         mov bx, 0
-        
+
+; Verifica repetida.
     verificarRepetida:
         mov al, cantidadUsadas
         mov ah, 0
         cmp bx, ax
         jae guardarLetraNueva
-        
+
         mov al, letrasUsadas[bx]
         cmp al, letraJugador
         je letraRepetida
-        
+
         inc bx
         jmp verificarRepetida
-        
+
+; Guarda letra nueva.
     guardarLetraNueva:
         mov bx, 0
         mov bl, cantidadUsadas
-        
+
         mov al, letraJugador
-        
+
         mov letrasUsadas[bx], al
-        
+
         inc cantidadUsadas
-        
+
         jmp recorrer
-        
+
+; Procesa letra repetida.
     letraRepetida:
-        
+
         mov estadoTurno, 3
-        
+
         lea dx, mensajeRepetida
         mov ah, 09h
-        int 21h
-        
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         jmp nuevoIntento
-        
+
+; Rechaza caracter invalido.
     caracterInvalido:
-    
+
         mov estadoTurno, 4
-        
+
         lea dx, mensajeInvalido
         mov ah, 09h
-        int 21h
-        
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         jmp nuevoIntento
-        
+
+; Recorre las letras de la palabra secreta.
     recorrer:
         ;Obtener la direccion de la palabra seleccionada
         mov bx, palabraActual
-        
+
         mov al, [bx+si]
-        
+
         ;Compararla con la letra del jugador
         cmp al, letraJugador
         je encontrada
-        
+
         ;Si no coincide, avanzar a la siguiente
-        jmp siguiente 
-        
+        jmp siguiente
+
+; Revela la letra que coincide.
     encontrada:
         ;Registrar el acierto y revelar la letra
         mov encontro, 1
         mov palabraVisible[si], al
-        
+
+; Avanza a la siguiente posicion de la palabra.
     siguiente:
         ; Avanzar a la siguiente posicion
         add si, 1
-        
+
         ; Se encarga de obtener la longitud de la palabra
         mov al, longitudPalabra
         mov ah, 0
-        
+
         ; Se encarga de continuar si faltan posiciones
         cmp si, ax
         jb recorrer
-        
+
         ;Primero mover el cursor al inicio
         mov ah, 02h
         mov dl, 0dh   ;0Dh es el retorno del carro
-        int 21h
-        
+        int 21h ; DOS: imprime el caracter de DL.
+
         ;Despues avanzar a la siguiente linea
         mov dl, 0ah   ;0Ah es el salto de linea
         int 21h
-        
+
         ;Mostrar las letras descubiertas
         lea dx, palabraVisible
         mov ah, 09h
-        int 21h
-        
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         ;Comprueba si se encontro la letra
         cmp encontro, 1
         je mostrarAcierto
-        
+
         ; Registrar un intento incorrecto
         inc errores
-        
+
         mov estadoTurno, 2
-        
+
         ; Si no hubo coincidencias
         lea dx, mensajeError
         mov ah, 09h
-        int 21h
-        
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         jmp finalizar
-        
+
+; Muestra acierto.
     mostrarAcierto:
         mov estadoTurno, 1
-        
+
         ;Se encarga de mostrar el mensaje de acierto
         lea dx, mensajeAcierto
         mov ah, 09h
-        int 21h
-        
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         mov si, 0
-        
+
+; Verifica victoria.
     verificarVictoria:
         ;Comprobar si quedan letras ocultas
         cmp palabraVisible[si], '_'
         je faltanLetras
-            
+
         ; Avanzar a la siguiente posicion
         add si, 1
-            
+
         ; Se encarga de obtener la longitud de la palabra
         mov al, longitudPalabra
         mov ah, 0
-            
+
         ; Se encarga de comparar el indice con la longitud
-        cmp si, ax 
+        cmp si, ax
         jb verificarVictoria
-            
+
         ;Si no encontro ningun guion bajo en la palabra, gana
         jmp mostrarVictoria
-        
+
+; Continua la ronda si quedan letras ocultas.
     faltanLetras:
         ;Se encarga de revisar si puede seguir jugando
         jmp finalizar
-        
+
+; Muestra victoria.
     mostrarVictoria:
 
         ; Registrar victoria
         mov victoriaRonda, 1
         mov al, jugadorActual
         mov ganadorRonda, al
-    
+
         call registrarResultado
-    
+
         ; Mostrar pantalla final
         call limpiarPantalla
         call mostrarTitulo
-    
+
         call mostrarJugador
         call mostrarNivel
         call mostrarCategoria
         call mostrarRonda
         call mostrarPuntaje
-    
+
         call mostrarDibujo
         call mostrarPalabra
         call mostrarIntentos
         call mostrarComodines
         call mostrarHistorial
-    
+
         lea dx, mensajeVictoriaFinal
         mov ah, 09h
-        int 21h
-    
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         ; Mostrar puntos obtenidos
         call mostrarPuntosRonda
-    
+
         jmp terminarPartida
-        
+
+; Comprueba si se agotaron los intentos.
     finalizar:
         ;Comprobar si acumulo 6 errores
         cmp errores, 6
         je finPartida
-         
+
         ;Si quedan intentos, repite el juego
         jmp nuevoIntento
-         
+
+; Procesa el final de la ronda.
     finPartida:
         ; Registrar derrota
         mov victoriaRonda, 0
@@ -1015,124 +1026,128 @@ main proc
         mov al, jugadorSecreto
         mov ganadorRonda, al
 
+; Registra derrota.
     registrarDerrota:
-    
+
         call registrarResultado
-    
+
         ; Mostrar pantalla final
         call limpiarPantalla
         call mostrarTitulo
-    
+
         call mostrarJugador
         call mostrarNivel
         call mostrarCategoria
         call mostrarRonda
         call mostrarPuntaje
-    
+
         call mostrarDibujo
         call mostrarPalabra
         call mostrarIntentos
         call mostrarComodines
         call mostrarHistorial
-    
+
         lea dx, mensajeDerrotaFinal
         mov ah, 09h
-        int 21h
-    
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         ; Mostrar puntos obtenidos
         call mostrarPuntosRonda
-    
+
         ; Mostrar palabra correcta
         lea dx, mensajeRevelar
         mov ah, 09h
-        int 21h
-    
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         mov bx, palabraActual
         mov si, 0
-    
+
+; Revela palabra.
     revelarPalabra:
-    
+
         mov dl, [bx+si]
-    
+
         cmp dl, 0
         je finRevelarPalabra
-    
+
         mov ah, 02h
-        int 21h
-    
+        int 21h ; DOS: imprime el caracter de DL.
+
         inc si
         jmp revelarPalabra
 
+; Termina revelar palabra.
     finRevelarPalabra:
 
         call mostrarRendicion
-        
+
+; Termina partida.
     terminarPartida:
 
         ; Determinar modalidad
         cmp modalidad, 2
         je terminarRondaMultijugador
-    
-        ;================================
+
         ; MAQUINA VS JUGADOR
-        ;================================
-    
+
         cmp totalPalabrasUsadas, 27
         je bancoAgotado
-    
+
         call preguntarOtraPartida
-    
+
         cmp continuarPartida, 1
         jne salirJuego
-    
+
         jmp iniciarPartida
-    
-        ;================================
+
         ; JUGADOR VS JUGADOR
-        ;================================
-    
+
+; Termina ronda multijugador.
     terminarRondaMultijugador:
-    
+
         ; Mantener visible el resultado
         call esperarTecla
-    
+
         ; Comprobar si era la ultima ronda
         mov al, rondaActual
         cmp al, cantidadRondas
-    
+
         jae finalizarMultijugador
-    
+
         ; Avanzar a la siguiente ronda
         inc rondaActual
-    
+
         ; Intercambiar los roles
         call intercambiarJugadores
-    
+
         jmp iniciarPartida
-    
+
+; Finaliza multijugador.
     finalizarMultijugador:
-    
+
         call limpiarPantalla
         call mostrarTitulo
-    
+
         lea dx, mensajeFinRondas
         mov ah, 09h
-        int 21h
-    
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         call esperarTecla
-    
+
         jmp salirJuego
-    
+
+; Banco agotado.
     bancoAgotado:
-    
+
         lea dx, mensajeBancoAgotado
         mov ah, 09h
-        int 21h
-    
+        int 21h ; DOS: imprime la cadena DS:DX terminada en $.
+
         call esperarTecla
-    
+
         jmp salirJuego
-    
+
+; Salir juego.
     salirJuego:
 
         ; Mostrar estadisticas una sola vez si hay jugadores registrados
@@ -1145,6 +1160,7 @@ main proc
         call mostrarEstadisticasFinales
         call esperarTecla
 
+; Finaliza programa.
     finalizarPrograma:
 
         mov ax, 4C00h
@@ -1152,12 +1168,14 @@ main proc
 
 main endp
 
-;--------------------------
+;==========================
 ;6. Procedimientos de menus
-;--------------------------
+;==========================
 
+; Solicita y valida la modalidad de juego.
 seleccionarModalidad PROC
 
+; Vuelve a solicitar modalidad.
 repetirModalidad:
 
     call limpiarPantalla
@@ -1165,7 +1183,7 @@ repetirModalidad:
 
     lea dx, mensajeMenu
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call leerOpcionTeclado
 
@@ -1181,6 +1199,7 @@ repetirModalidad:
     call mostrarErrorOpcion
     jmp repetirModalidad
 
+; Guarda modalidad.
 guardarModalidad:
 
     sub al, 30h
@@ -1188,6 +1207,7 @@ guardarModalidad:
 
     ret
 
+; Cierra programa menu.
 cerrarProgramaMenu:
 
     lea dx, mensajeConfirmarSalida
@@ -1196,6 +1216,7 @@ cerrarProgramaMenu:
 
     jmp repetirModalidad
 
+; Confirma salida menu.
 confirmarSalidaMenu:
 
     ; Regresar a MAIN para centralizar la salida
@@ -1205,11 +1226,12 @@ confirmarSalidaMenu:
 
 seleccionarModalidad ENDP
 
+; Informa que la opcion ingresada no es valida.
 mostrarErrorOpcion PROC
 
     lea dx, mensajeOpcionInvalida
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call esperarTecla
 
@@ -1217,24 +1239,23 @@ mostrarErrorOpcion PROC
 
 mostrarErrorOpcion ENDP
 
-; Leer una tecla completa sin eco. Las teclas extendidas producen
-; 00h y un segundo byte: ambos se descartan para no interpretar
-; el codigo extendido como una letra u opcion en otra pantalla.
-; Devuelve el caracter normal en AL; modifica AH y las banderas.
+; Lee una tecla sin eco y descarta teclas extendidas; devuelve AL.
 leerCaracterTeclado PROC
 
+; Vuelve a solicitar caracter teclado.
 repetirCaracterTeclado:
 
     mov ah, 08h
-    int 21h
+    int 21h ; DOS: lee una tecla sin eco.
 
     cmp al, 0
     jne finLeerCaracterTeclado
 
     mov ah, 08h
-    int 21h
+    int 21h ; DOS: lee una tecla sin eco.
     jmp repetirCaracterTeclado
 
+; Termina leer caracter teclado.
 finLeerCaracterTeclado:
 
     ret
@@ -1245,6 +1266,7 @@ leerCaracterTeclado ENDP
 ; representa una opcion. Conservar AL durante el eco de DOS.
 leerOpcionTeclado PROC
 
+; Vuelve a solicitar opcion teclado.
 repetirOpcionTeclado:
 
     call leerCaracterTeclado
@@ -1262,7 +1284,7 @@ repetirOpcionTeclado:
 
     mov dl, al
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     pop ax
     pop dx
@@ -1271,11 +1293,7 @@ repetirOpcionTeclado:
 
 leerOpcionTeclado ENDP
 
-; Revisar solo el terminador esperado que ya esta en cola.
-; BIOS AH=01h consulta sin consumir; AH=00h retira como maximo
-; un CR y su LF opcional (estado 1), o solo un LF (estado 2).
-; No retirar un segundo CR: puede confirmar otra pausa o ser
-; una linea vacia. Nunca esperar un terminador que no esta en cola.
+; Retira solo CR/LF pendientes mediante BIOS, sin esperar otra tecla.
 descartarEnterPendiente PROC
 
     push ax
@@ -1288,29 +1306,32 @@ descartarEnterPendiente PROC
     je consultarLFPendiente
 
     mov ah, 01h
-    int 16h
+    int 16h ; BIOS: consulta si hay una tecla pendiente.
     jz finDescartarEnterPendiente
 
     cmp al, 0Dh
     jne comprobarLFPendiente
 
     mov ah, 00h
-    int 16h
+    int 16h ; BIOS: consume una tecla.
 
+; Consulta LF pendiente.
 consultarLFPendiente:
 
     mov ah, 01h
-    int 16h
+    int 16h ; BIOS: consulta si hay una tecla pendiente.
     jz finDescartarEnterPendiente
 
+; Comprueba LF pendiente.
 comprobarLFPendiente:
 
     cmp al, 0Ah
     jne finDescartarEnterPendiente
 
     mov ah, 00h
-    int 16h
+    int 16h ; BIOS: consume una tecla.
 
+; Termina descartar enter pendiente.
 finDescartarEnterPendiente:
 
     pop ax
@@ -1318,6 +1339,7 @@ finDescartarEnterPendiente:
 
 descartarEnterPendiente ENDP
 
+; Pausa la ejecucion hasta recibir una tecla.
 esperarTecla PROC
 
     push ax
@@ -1327,7 +1349,7 @@ esperarTecla PROC
 
     lea dx, mensajeContinuar
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call leerCaracterTeclado
 
@@ -1341,6 +1363,7 @@ esperarTecla PROC
     mov terminadorPendiente, 2
     jmp finEsperarTecla
 
+; Comprueba LF esperar tecla.
 comprobarLFEsperarTecla:
 
     cmp al, 0Ah
@@ -1348,6 +1371,7 @@ comprobarLFEsperarTecla:
 
     mov terminadorPendiente, 1
 
+; Termina esperar tecla.
 finEsperarTecla:
 
     pop dx
@@ -1357,6 +1381,7 @@ finEsperarTecla:
 
 esperarTecla ENDP
 
+; Lee y valida un nombre de 3 a 10 caracteres.
 leerNickname PROC
 
     push ax
@@ -1368,6 +1393,7 @@ leerNickname PROC
 
     ; Mantener la edicion de linea de DOS y preservar un nuevo
     ; Enter vacio; retirar solo el terminador anterior esperado.
+; Vuelve a solicitar nickname.
 repetirNickname:
 
     call descartarEnterPendiente
@@ -1375,7 +1401,7 @@ repetirNickname:
 
     mov dx, bx
     mov ah, 0Ah
-    int 21h
+    int 21h ; DOS: lee una linea en el buffer DS:DX.
 
     ; DOS consumio el CR de la linea; retirar solo su LF opcional.
     mov terminadorPendiente, 2
@@ -1390,6 +1416,7 @@ repetirNickname:
 
     jmp nicknameValido
 
+; Procesa nickname invalido.
 nicknameInvalido:
 
     call limpiarPantalla
@@ -1397,11 +1424,11 @@ nicknameInvalido:
 
     lea dx, mensajeErrorNickname
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     mov ah, 02h
     mov dl, 0Dh
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     mov dl, 0Ah
     int 21h
@@ -1412,13 +1439,15 @@ nicknameInvalido:
 
     lea dx, mensajeNickname2
 
+; Volver solicitar nickname.
 volverSolicitarNickname:
 
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     jmp repetirNickname
 
+; Procesa nickname valido.
 nicknameValido:
 
     pop si
@@ -1430,6 +1459,7 @@ nicknameValido:
 
 leerNickname ENDP
 
+; Solicita los nombres segun la modalidad.
 registrarJugadores PROC
 
     call limpiarPantalla
@@ -1437,7 +1467,7 @@ registrarJugadores PROC
 
     lea dx, mensajeNickname1
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     lea dx, nickname1
     call leerNickname
@@ -1447,11 +1477,12 @@ registrarJugadores PROC
 
     lea dx, mensajeNickname2
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     lea dx, nickname2
     call leerNickname
 
+; Termina registro jugadores.
 finRegistroJugadores:
 
     mov jugadorActual, 1
@@ -1464,14 +1495,17 @@ finRegistroJugadores:
     ; el jugador 2
     mov jugadorActual, 2
 
+; Termina registro.
 terminarRegistro:
 
     ret
 
 registrarJugadores ENDP
 
+; Solicita el nivel de dificultad.
 seleccionarDificultad PROC
 
+; Vuelve a solicitar dificultad.
 repetirDificultad:
 
     call limpiarPantalla
@@ -1479,7 +1513,7 @@ repetirDificultad:
 
     lea dx, mensajeDificultad
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call leerOpcionTeclado
 
@@ -1494,6 +1528,7 @@ repetirDificultad:
 
     ret
 
+; Rechaza dificultad invalida.
 dificultadInvalida:
 
     call mostrarErrorOpcion
@@ -1501,8 +1536,10 @@ dificultadInvalida:
 
 seleccionarDificultad ENDP
 
+; Solicita la categoria tematica.
 seleccionarCategoria PROC
 
+; Vuelve a solicitar categoria.
 repetirCategoria:
 
     call limpiarPantalla
@@ -1510,7 +1547,7 @@ repetirCategoria:
 
     lea dx, mensajeCategorias
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call leerOpcionTeclado
 
@@ -1525,6 +1562,7 @@ repetirCategoria:
 
     ret
 
+; Selecciona categoria invalida.
 categoriaInvalida:
 
     call mostrarErrorOpcion
@@ -1532,6 +1570,7 @@ categoriaInvalida:
 
 seleccionarCategoria ENDP
 
+; Configura la cantidad de rondas.
 seleccionarRondas PROC
 
     mov cantidadRondas, 1
@@ -1540,6 +1579,7 @@ seleccionarRondas PROC
     cmp modalidad, 2
     jne finSeleccionRondas
 
+; Vuelve a solicitar rondas.
 repetirRondas:
 
     call limpiarPantalla
@@ -1547,7 +1587,7 @@ repetirRondas:
 
     lea dx, mensajeRondas
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call leerOpcionTeclado
 
@@ -1560,17 +1600,20 @@ repetirRondas:
     call mostrarErrorOpcion
     jmp repetirRondas
 
+; Guarda rondas.
 guardarRondas:
 
     sub al, 30h
     mov cantidadRondas, al
 
+; Termina seleccion rondas.
 finSeleccionRondas:
 
     ret
 
 seleccionarRondas ENDP
 
+; Coordina las opciones iniciales de la partida.
 configurarJuego PROC
 
     call seleccionarModalidad
@@ -1580,6 +1623,7 @@ configurarJuego PROC
 
     ret
 
+; Continua configuracion.
 continuarConfiguracion:
 
     call registrarJugadores
@@ -1592,7 +1636,7 @@ continuarConfiguracion:
 
     lea dx, mensajeConfirmacion
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call esperarTecla
 
@@ -1600,13 +1644,15 @@ continuarConfiguracion:
 
 configurarJuego ENDP
 
+; Consulta si se desea continuar jugando.
 preguntarOtraPartida PROC
 
+; Vuelve a solicitar otra partida.
 repetirOtraPartida:
 
     lea dx, mensajeOtraPartida
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call leerOpcionTeclado
 
@@ -1622,11 +1668,13 @@ repetirOtraPartida:
     call mostrarErrorOpcion
     jmp repetirOtraPartida
 
+; Continua juego.
 continuarJuego:
 
     mov continuarPartida, 1
     ret
 
+; Termina juego.
 terminarJuego:
 
     mov continuarPartida, 0
@@ -1634,17 +1682,18 @@ terminarJuego:
 
 preguntarOtraPartida ENDP
 
-;---------------------------
-;7. Procedimientos del juego 
-;---------------------------
+;===========================
+;7. Procedimientos del juego
+;===========================
 
+; Restablece la pantalla de texto de 80 por 25.
 limpiarPantalla PROC
 
     push ax
 
     mov ah, 00h
     mov al, 03h
-    int 10h
+    int 10h ; BIOS: establece el modo de video.
 
     pop ax
 
@@ -1652,6 +1701,7 @@ limpiarPantalla PROC
 
 limpiarPantalla ENDP
 
+; Imprime el titulo del juego.
 mostrarTitulo PROC
 
     push ax
@@ -1659,7 +1709,7 @@ mostrarTitulo PROC
 
     lea dx, mensajeTitulo
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     pop dx
     pop ax
@@ -1668,6 +1718,7 @@ mostrarTitulo PROC
 
 mostrarTitulo ENDP
 
+; Muestra la figura correspondiente a los errores.
 mostrarDibujo PROC
 
     push ax
@@ -1693,37 +1744,45 @@ mostrarDibujo PROC
 
     jmp grafico6
 
+; Selecciona el dibujo con 0 errores.
 grafico0:
     lea dx, dibujo0
     jmp imprimirGrafico
 
+; Selecciona el dibujo con 1 errores.
 grafico1:
     lea dx, dibujo1
     jmp imprimirGrafico
 
+; Selecciona el dibujo con 2 errores.
 grafico2:
     lea dx, dibujo2
     jmp imprimirGrafico
 
+; Selecciona el dibujo con 3 errores.
 grafico3:
     lea dx, dibujo3
     jmp imprimirGrafico
 
+; Selecciona el dibujo con 4 errores.
 grafico4:
     lea dx, dibujo4
     jmp imprimirGrafico
 
+; Selecciona el dibujo con 5 errores.
 grafico5:
     lea dx, dibujo5
     jmp imprimirGrafico
 
+; Selecciona el dibujo con 6 errores.
 grafico6:
     lea dx, dibujo6
 
+; Imprime dibujo.
 imprimirGrafico:
 
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     pop dx
     pop ax
@@ -1732,6 +1791,7 @@ imprimirGrafico:
 
 mostrarDibujo ENDP
 
+; Imprime las letras reveladas y los espacios ocultos.
 mostrarPalabra PROC
 
     push ax
@@ -1740,10 +1800,11 @@ mostrarPalabra PROC
 
     lea dx, mensajePalabra
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     mov si, 0
 
+; Recorre mostrar palabra.
 cicloMostrarPalabra:
 
     mov dl, palabraVisible[si]
@@ -1752,15 +1813,16 @@ cicloMostrarPalabra:
     je terminarMostrarPalabra
 
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     mov dl, ' '
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     inc si
     jmp cicloMostrarPalabra
 
+; Termina mostrar palabra.
 terminarMostrarPalabra:
 
     pop si
@@ -1771,6 +1833,7 @@ terminarMostrarPalabra:
 
 mostrarPalabra ENDP
 
+; Muestra los intentos restantes.
 mostrarIntentos PROC
 
     push ax
@@ -1778,7 +1841,7 @@ mostrarIntentos PROC
 
     lea dx, mensajeIntentos
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     mov al, 6
     sub al, errores
@@ -1786,7 +1849,7 @@ mostrarIntentos PROC
 
     mov dl, al
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     pop dx
     pop ax
@@ -1795,6 +1858,7 @@ mostrarIntentos PROC
 
 mostrarIntentos ENDP
 
+; Imprime un caracter con atributo de color y avanza el cursor.
 imprimirColor PROC
 
     push ax
@@ -1805,19 +1869,19 @@ imprimirColor PROC
     mov ah, 09h
     mov bh, 0
     mov cx, 1
-    int 10h
+    int 10h ; BIOS: escribe caracter con atributo de color.
 
     ; Obtener posicion del cursor
     mov ah, 03h
     mov bh, 0
-    int 10h
+    int 10h ; BIOS: consulta la posicion del cursor.
 
     ; Avanzar el cursor
     inc dl
 
     mov ah, 02h
     mov bh, 0
-    int 10h
+    int 10h ; BIOS: posiciona el cursor.
 
     pop dx
     pop cx
@@ -1828,6 +1892,7 @@ imprimirColor PROC
 
 imprimirColor ENDP
 
+; Muestra las letras usadas con colores segun su resultado.
 mostrarHistorial PROC
 
     push ax
@@ -1839,21 +1904,23 @@ mostrarHistorial PROC
 
     lea dx, mensajeLetrasUsadas
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     cmp cantidadUsadas, 0
     jne iniciarHistorial
 
     lea dx, mensajeNinguna
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     jmp terminarHistorial
 
+; Inicia historial.
 iniciarHistorial:
 
     mov di, 0
 
+; Recorre historial.
 cicloHistorial:
 
     mov al, cantidadUsadas
@@ -1867,6 +1934,7 @@ cicloHistorial:
     mov bx, palabraActual
     mov si, 0
 
+; Busca color.
 buscarColor:
 
     mov dl, [bx+si]
@@ -1880,15 +1948,18 @@ buscarColor:
     inc si
     jmp buscarColor
 
+; Selecciona color correcto.
 colorCorrecto:
 
     mov bl, 0Ah
     jmp imprimirLetraColor
 
+; Selecciona color incorrecto.
 colorIncorrecto:
 
     mov bl, 0Ch
 
+; Imprime letra color.
 imprimirLetraColor:
 
     call imprimirColor
@@ -1900,12 +1971,14 @@ imprimirLetraColor:
     inc di
     jmp cicloHistorial
 
+; Muestra leyenda.
 mostrarLeyenda:
 
     lea dx, mensajeLeyenda
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
+; Termina historial.
 terminarHistorial:
 
     pop di
@@ -1919,6 +1992,7 @@ terminarHistorial:
 
 mostrarHistorial ENDP
 
+; Imprime el nombre almacenado en el buffer DOS.
 imprimirNickname PROC
 
     push ax
@@ -1934,6 +2008,7 @@ imprimirNickname PROC
 
     mov si, 2
 
+; Recorre nickname.
 cicloNickname:
 
     cmp cx, 0
@@ -1942,13 +2017,14 @@ cicloNickname:
     mov dl, [bx+si]
 
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     inc si
     dec cx
 
     jmp cicloNickname
 
+; Termina imprimir nickname.
 finImprimirNickname:
 
     pop si
@@ -1961,6 +2037,7 @@ finImprimirNickname:
 
 imprimirNickname ENDP
 
+; Muestra el nombre del jugador en turno.
 mostrarJugador PROC
 
     push ax
@@ -1968,7 +2045,7 @@ mostrarJugador PROC
 
     lea dx, mensajeJugadorActual
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     cmp jugadorActual, 1
     je mostrarJugador1
@@ -1976,10 +2053,12 @@ mostrarJugador PROC
     lea dx, nickname2
     jmp imprimirJugadorActual
 
+; Muestra jugador 1.
 mostrarJugador1:
 
     lea dx, nickname1
 
+; Imprime jugador actual.
 imprimirJugadorActual:
 
     call imprimirNickname
@@ -1991,6 +2070,7 @@ imprimirJugadorActual:
 
 mostrarJugador ENDP
 
+; Muestra el nivel de dificultad seleccionado.
 mostrarNivel PROC
 
     push ax
@@ -1998,7 +2078,7 @@ mostrarNivel PROC
 
     lea dx, mensajeNivelActual
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     cmp dificultad, 1
     je nivelFacil
@@ -2008,24 +2088,28 @@ mostrarNivel PROC
 
     jmp nivelDificil
 
+; Selecciona nivel facil.
 nivelFacil:
 
     lea dx, textoFacil
     jmp imprimirNivel
 
+; Selecciona nivel intermedio.
 nivelIntermedio:
 
     lea dx, textoIntermedio
     jmp imprimirNivel
 
+; Selecciona nivel dificil.
 nivelDificil:
 
     lea dx, textoDificil
 
+; Imprime nivel.
 imprimirNivel:
 
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     pop dx
     pop ax
@@ -2034,6 +2118,7 @@ imprimirNivel:
 
 mostrarNivel ENDP
 
+; Selecciona una palabra pseudoaleatoria no utilizada del grupo.
 seleccionarPalabra PROC
 
     push ax
@@ -2066,7 +2151,7 @@ seleccionarPalabra PROC
 
     ; Obtener hora del sistema
     mov ah, 2Ch
-    int 21h
+    int 21h ; DOS: obtiene la hora del sistema.
 
     mov al, dl
     add al, dh
@@ -2085,6 +2170,7 @@ seleccionarPalabra PROC
     ; Maximo de tres palabras por grupo
     mov cx, 3
 
+; Busca palabra disponible.
 buscarPalabraDisponible:
 
     ; Calcular indice de la palabra
@@ -2103,6 +2189,7 @@ buscarPalabraDisponible:
 
     mov di, 0
 
+; Continua busqueda.
 continuarBusqueda:
 
     loop buscarPalabraDisponible
@@ -2118,6 +2205,7 @@ continuarBusqueda:
     stc
     ret
 
+; Marca y selecciona una palabra no utilizada.
 palabraDisponible:
 
     ; Marcar palabra como utilizada
@@ -2147,6 +2235,7 @@ palabraDisponible:
 
 seleccionarPalabra ENDP
 
+; Inicializa la palabra visible y calcula su longitud.
 prepararPalabra PROC
 
     push ax
@@ -2156,6 +2245,7 @@ prepararPalabra PROC
     ; Restaurar todos los guiones
     mov si, 0
 
+; Restaura guiones.
 restaurarGuiones:
 
     mov palabraVisible[si], '_'
@@ -2170,6 +2260,7 @@ restaurarGuiones:
     mov bx, palabraActual
     mov si, 0
 
+; Cuenta longitud.
 contarLongitud:
 
     mov al, [bx+si]
@@ -2180,6 +2271,7 @@ contarLongitud:
     inc si
     jmp contarLongitud
 
+; Guarda longitud.
 guardarLongitud:
 
     mov ax, si
@@ -2195,6 +2287,7 @@ guardarLongitud:
 
 prepararPalabra ENDP
 
+; Restablece las variables de una ronda.
 reiniciarPartida PROC
 
     push si
@@ -2204,14 +2297,14 @@ reiniciarPartida PROC
     mov cantidadUsadas, 0
     mov estadoTurno, 0
     mov letraJugador, 0
-    
+
     ; Reiniciar puntuacion de la ronda
     mov puntosRonda, 0
     mov victoriaRonda, 0
     mov resultadoRegistrado, 0
     mov rendicionRonda, 0
     mov ganadorRonda, 0
-    
+
     ; Reiniciar comodines de la ronda
     mov comodinesDisponibles, 2
     mov comodinesUsados, 0
@@ -2221,6 +2314,7 @@ reiniciarPartida PROC
     ; Limpiar historial de letras
     mov si, 0
 
+; Limpia letras usadas.
 limpiarLetrasUsadas:
 
     mov letrasUsadas[si], 0
@@ -2238,6 +2332,7 @@ limpiarLetrasUsadas:
 
 reiniciarPartida ENDP
 
+; Muestra la categoria seleccionada.
 mostrarCategoria PROC
 
     push ax
@@ -2245,7 +2340,7 @@ mostrarCategoria PROC
 
     lea dx, mensajeCategoriaActual
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     cmp categoria, 1
     je categoriaAnimales
@@ -2255,24 +2350,28 @@ mostrarCategoria PROC
 
     jmp categoriaComputacion
 
+; Selecciona categoria animales.
 categoriaAnimales:
 
     lea dx, textoAnimales
     jmp imprimirCategoria
 
+; Selecciona categoria paises.
 categoriaPaises:
 
     lea dx, textoPaises
     jmp imprimirCategoria
 
+; Selecciona categoria computacion.
 categoriaComputacion:
 
     lea dx, textoComputacion
 
+; Imprime categoria.
 imprimirCategoria:
 
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     pop dx
     pop ax
@@ -2281,6 +2380,7 @@ imprimirCategoria:
 
 mostrarCategoria ENDP
 
+; Identifica al jugador que ingresa la palabra secreta.
 mostrarJugadorSecreto PROC
 
     push ax
@@ -2288,7 +2388,7 @@ mostrarJugadorSecreto PROC
 
     lea dx, mensajeTurnoSecreto
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     cmp jugadorSecreto, 1
     je secretoJugador1
@@ -2296,10 +2396,12 @@ mostrarJugadorSecreto PROC
     lea dx, nickname2
     jmp imprimirJugadorSecreto
 
+; Selecciona jugador secreto jugador 1.
 secretoJugador1:
 
     lea dx, nickname1
 
+; Imprime jugador secreto.
 imprimirJugadorSecreto:
 
     call imprimirNickname
@@ -2311,6 +2413,7 @@ imprimirJugadorSecreto:
 
 mostrarJugadorSecreto ENDP
 
+; Muestra la ronda actual en modo multijugador.
 mostrarRonda PROC
 
     push ax
@@ -2322,25 +2425,26 @@ mostrarRonda PROC
 
     lea dx, mensajeRondaActual
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     ; Mostrar ronda actual
     mov dl, rondaActual
     add dl, 30h
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     ; Mostrar separador
     mov dl, '/'
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     ; Mostrar cantidad total de rondas
     mov dl, cantidadRondas
     add dl, 30h
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
+; Termina mostrar ronda.
 finMostrarRonda:
 
     pop dx
@@ -2350,6 +2454,7 @@ finMostrarRonda:
 
 mostrarRonda ENDP
 
+; Informa el rango de longitud segun la dificultad.
 mostrarLongitudPermitida PROC
 
     push ax
@@ -2363,24 +2468,28 @@ mostrarLongitudPermitida PROC
 
     jmp longitudNivelDificil
 
+; Muestra longitud nivel facil.
 longitudNivelFacil:
 
     lea dx, mensajeLongitudFacil
     jmp imprimirLongitudPermitida
 
+; Muestra longitud nivel intermedio.
 longitudNivelIntermedio:
 
     lea dx, mensajeLongitudIntermedio
     jmp imprimirLongitudPermitida
 
+; Muestra longitud nivel dificil.
 longitudNivelDificil:
 
     lea dx, mensajeLongitudDificil
 
+; Imprime longitud permitida.
 imprimirLongitudPermitida:
 
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     pop dx
     pop ax
@@ -2389,6 +2498,7 @@ imprimirLongitudPermitida:
 
 mostrarLongitudPermitida ENDP
 
+; Lee sin eco y valida la palabra del jugador.
 ingresarPalabraSecreta PROC
 
     push ax
@@ -2396,6 +2506,7 @@ ingresarPalabraSecreta PROC
     push dx
     push si
 
+; Vuelve a solicitar palabra secreta.
 repetirPalabraSecreta:
 
     call descartarEnterPendiente
@@ -2409,25 +2520,27 @@ repetirPalabraSecreta:
 
     lea dx, mensajeNoMirar
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     lea dx, mensajeIngresarSecreta
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     mov si, 0
     mov longitudSecreta, 0
     mov entradaSecretaInvalida, 0
 
+; Lee caracter secreto.
 leerCaracterSecreto:
 
-    ; Leer una tecla completa sin mostrarla; ignorar extendidas.
+    ; Lee una tecla sin eco y descarta teclas extendidas; devuelve AL.
     call leerCaracterTeclado
 
     ; Enter termina el ingreso una vez iniciada la captura.
     cmp al, 0Dh
     je validarPalabraSecreta
 
+; Comprueba retroceso.
 comprobarRetroceso:
 
     ; Permitir borrar la ultima letra
@@ -2443,6 +2556,7 @@ comprobarRetroceso:
 
     sub al, 20h
 
+; Valida caracter secreto.
 validarCaracterSecreto:
 
     cmp al, 'A'
@@ -2462,6 +2576,7 @@ validarCaracterSecreto:
 
     jmp leerCaracterSecreto
 
+; Borra caracter secreto.
 borrarCaracterSecreto:
 
     cmp si, 0
@@ -2473,12 +2588,14 @@ borrarCaracterSecreto:
 
     jmp leerCaracterSecreto
 
+; Marca entrada invalida.
 marcarEntradaInvalida:
 
     mov entradaSecretaInvalida, 1
 
     jmp leerCaracterSecreto
 
+; Valida palabra secreta.
 validarPalabraSecreta:
 
     ; El CR ya termino la captura; conservar otro CR para la pausa.
@@ -2499,6 +2616,7 @@ validarPalabraSecreta:
 
     jmp validarSecretaDificil
 
+; Valida secreta facil.
 validarSecretaFacil:
 
     cmp si, 4
@@ -2509,6 +2627,7 @@ validarSecretaFacil:
 
     jmp aceptarPalabraSecreta
 
+; Valida secreta intermedia.
 validarSecretaIntermedia:
 
     cmp si, 6
@@ -2519,6 +2638,7 @@ validarSecretaIntermedia:
 
     jmp aceptarPalabraSecreta
 
+; Valida secreta dificil.
 validarSecretaDificil:
 
     cmp si, 9
@@ -2529,16 +2649,18 @@ validarSecretaDificil:
 
     jmp aceptarPalabraSecreta
 
+; Rechaza palabra secreta.
 rechazarPalabraSecreta:
 
     lea dx, mensajeSecretaInvalida
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call esperarTecla
 
     jmp repetirPalabraSecreta
 
+; Acepta palabra secreta.
 aceptarPalabraSecreta:
 
     ; Agregar terminador de cadena
@@ -2550,7 +2672,7 @@ aceptarPalabraSecreta:
 
     lea dx, mensajeSecretaGuardada
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call esperarTecla
 
@@ -2563,6 +2685,7 @@ aceptarPalabraSecreta:
 
 ingresarPalabraSecreta ENDP
 
+; Indica el cambio al jugador que debe adivinar.
 entregarTurno PROC
 
     push ax
@@ -2574,7 +2697,7 @@ entregarTurno PROC
 
     lea dx, mensajeTurnoAdivinar
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     cmp jugadorActual, 1
     je entregarJugador1
@@ -2582,10 +2705,12 @@ entregarTurno PROC
     lea dx, nickname2
     jmp imprimirEntregaTurno
 
+; Entrega jugador 1.
 entregarJugador1:
 
     lea dx, nickname1
 
+; Imprime entrega turno.
 imprimirEntregaTurno:
 
     call imprimirNickname
@@ -2599,6 +2724,7 @@ imprimirEntregaTurno:
 
 entregarTurno ENDP
 
+; Intercambia los roles de los dos jugadores.
 intercambiarJugadores PROC
 
     push ax
@@ -2615,10 +2741,11 @@ intercambiarJugadores PROC
 
 intercambiarJugadores ENDP
 
-;---------------------------
+;=====================
 ;8. Comodines de pista
-;--------------------------- 
+;=====================
 
+; Muestra la cantidad de pistas disponibles.
 mostrarComodines PROC
 
     push ax
@@ -2626,14 +2753,14 @@ mostrarComodines PROC
 
     lea dx, mensajeComodines
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     ; Convertir cantidad a ASCII
     mov dl, comodinesDisponibles
     add dl, 30h
 
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     pop dx
     pop ax
@@ -2642,6 +2769,7 @@ mostrarComodines PROC
 
 mostrarComodines ENDP
 
+; Construye la lista de letras distintas aun ocultas.
 obtenerLetrasOcultas PROC
 
     push ax
@@ -2659,6 +2787,7 @@ obtenerLetrasOcultas PROC
 
     mov si, 0
 
+; Recorrer letras ocultas.
 recorrerLetrasOcultas:
 
     ; Comprobar fin de palabra
@@ -2681,6 +2810,7 @@ recorrerLetrasOcultas:
     mov cl, cantidadOcultas
     mov ch, 0
 
+; Busca oculta repetida.
 buscarOcultaRepetida:
 
     cmp di, cx
@@ -2693,18 +2823,21 @@ buscarOcultaRepetida:
 
     jmp buscarOcultaRepetida
 
+; Guarda letra oculta.
 guardarLetraOculta:
 
     mov letrasOcultas[di], dl
 
     inc cantidadOcultas
 
+; Avanza a letra oculta.
 siguienteLetraOculta:
 
     inc si
 
     jmp recorrerLetrasOcultas
 
+; Termina obtener ocultas.
 finObtenerOcultas:
 
     pop di
@@ -2718,6 +2851,7 @@ finObtenerOcultas:
 
 obtenerLetrasOcultas ENDP
 
+; Revela una letra oculta y actualiza el contador de pistas.
 utilizarComodin PROC
 
     push ax
@@ -2733,6 +2867,7 @@ utilizarComodin PROC
     mov estadoTurno, 6
     jmp finUtilizarComodin
 
+; Comprueba letras comodin.
 comprobarLetrasComodin:
 
     ; Obtener letras distintas pendientes
@@ -2745,11 +2880,12 @@ comprobarLetrasComodin:
     mov estadoTurno, 7
     jmp finUtilizarComodin
 
+; Selecciona letra comodin.
 seleccionarLetraComodin:
 
     ; Obtener hora del sistema
     mov ah, 2Ch
-    int 21h
+    int 21h ; DOS: obtiene la hora del sistema.
 
     ; Combinar segundos y centesimas
     mov al, dl
@@ -2777,6 +2913,7 @@ seleccionarLetraComodin:
     mov cl, longitudPalabra
     mov ch, 0
 
+; Revela letra comodin.
 revelarLetraComodin:
 
     mov al, [bx+si]
@@ -2786,6 +2923,7 @@ revelarLetraComodin:
 
     mov palabraVisible[si], al
 
+; Avanza a posicion comodin.
 siguientePosicionComodin:
 
     inc si
@@ -2808,6 +2946,7 @@ siguientePosicionComodin:
     ; Indicar uso exitoso
     mov estadoTurno, 5
 
+; Termina utilizar comodin.
 finUtilizarComodin:
 
     pop si
@@ -2820,10 +2959,11 @@ finUtilizarComodin:
 
 utilizarComodin ENDP
 
-;---------------
+;===============
 ;9. Estadisticas
-;--------------- 
+;===============
 
+; Convierte un entero sin signo a caracteres decimales.
 imprimirNumero PROC
 
     push ax
@@ -2837,15 +2977,17 @@ imprimirNumero PROC
 
     mov dl, '0'
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     jmp finImprimirNumero
 
+; Convierte numero.
 convertirNumero:
 
     mov bx, 10
     mov cx, 0
 
+; Extrae digitos.
 extraerDigitos:
 
     ; Dividir DX:AX entre 10
@@ -2861,6 +3003,7 @@ extraerDigitos:
     cmp ax, 0
     jne extraerDigitos
 
+; Imprime digitos.
 imprimirDigitos:
 
     ; Recuperar digito de la pila
@@ -2871,10 +3014,11 @@ imprimirDigitos:
 
     ; Imprimir caracter
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
 
     loop imprimirDigitos
 
+; Termina imprimir numero.
 finImprimirNumero:
 
     pop dx
@@ -2886,6 +3030,7 @@ finImprimirNumero:
 
 imprimirNumero ENDP
 
+; Calcula 100 menos 15 por error y 10 por pista; derrota vale cero.
 calcularPuntos PROC
 
     push ax
@@ -2928,10 +3073,12 @@ calcularPuntos PROC
 
     jmp finCalcularPuntos
 
+; Calcula derrota.
 calcularDerrota:
 
     mov puntosRonda, 0
 
+; Termina calcular puntos.
 finCalcularPuntos:
 
     pop cx
@@ -2942,6 +3089,7 @@ finCalcularPuntos:
 
 calcularPuntos ENDP
 
+; Registra una sola vez el resultado y las estadisticas de la ronda.
 registrarResultado PROC
 
     push ax
@@ -2953,6 +3101,7 @@ registrarResultado PROC
 
     jmp finRegistrarResultado
 
+; Registra ronda pendiente.
 registrarRondaPendiente:
 
     mov resultadoRegistrado, 1
@@ -2972,10 +3121,12 @@ registrarRondaPendiente:
     mov ultimoResultadoMaquina, 1
     jmp registrarRendicionContrario
 
+; Guarda rendicion maquina.
 guardarRendicionMaquina:
 
     mov ultimoResultadoMaquina, 3
 
+; Registra rendicion contrario.
 registrarRendicionContrario:
 
     ; Registrar la victoria por rendicion del jugador contrario
@@ -2991,6 +3142,7 @@ registrarRendicionContrario:
     inc victoriasRendicion1
     jmp calcularResultadoRonda
 
+; Comprueba ganador rendicion 2.
 comprobarGanadorRendicion2:
 
     cmp ganadorRonda, 2
@@ -2998,6 +3150,7 @@ comprobarGanadorRendicion2:
 
     inc victoriasRendicion2
 
+; Calcula resultado ronda.
 calcularResultadoRonda:
 
     ; Calcular puntos de la ronda
@@ -3009,6 +3162,7 @@ calcularResultadoRonda:
 
     jmp registrarJugador2
 
+; Registra jugador 1.
 registrarJugador1:
 
     ; Acumular puntos
@@ -3027,6 +3181,7 @@ registrarJugador1:
 
     mov historialErrores1[bx], al
 
+; Acumula errores jugador 1.
 acumularErroresJugador1:
 
     ; Acumular errores
@@ -3044,6 +3199,7 @@ acumularErroresJugador1:
 
     jmp finRegistrarResultado
 
+; Registra jugador 2.
 registrarJugador2:
 
     ; Acumular puntos
@@ -3062,6 +3218,7 @@ registrarJugador2:
 
     mov historialErrores2[bx], al
 
+; Acumula errores jugador 2.
 acumularErroresJugador2:
 
     ; Acumular errores
@@ -3077,6 +3234,7 @@ acumularErroresJugador2:
 
     inc palabrasAdivinadas2
 
+; Termina registrar resultado.
 finRegistrarResultado:
 
     pop bx
@@ -3086,6 +3244,7 @@ finRegistrarResultado:
 
 registrarResultado ENDP
 
+; Muestra el puntaje acumulado del jugador actual.
 mostrarPuntaje PROC
 
     push ax
@@ -3093,7 +3252,7 @@ mostrarPuntaje PROC
 
     lea dx, mensajePuntaje
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     ; Determinar jugador actual
     cmp jugadorActual, 1
@@ -3102,10 +3261,12 @@ mostrarPuntaje PROC
     mov ax, puntajeJugador2
     jmp imprimirPuntajeActual
 
+; Selecciona puntaje actual jugador 1.
 puntajeActualJugador1:
 
     mov ax, puntajeJugador1
 
+; Imprime puntaje actual.
 imprimirPuntajeActual:
 
     call imprimirNumero
@@ -3117,6 +3278,7 @@ imprimirPuntajeActual:
 
 mostrarPuntaje ENDP
 
+; Muestra los puntos obtenidos en la ronda.
 mostrarPuntosRonda PROC
 
     push ax
@@ -3124,7 +3286,7 @@ mostrarPuntosRonda PROC
 
     lea dx, mensajePuntosRonda
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     mov ax, puntosRonda
 
@@ -3137,6 +3299,7 @@ mostrarPuntosRonda PROC
 
 mostrarPuntosRonda ENDP
 
+; Coordina la presentacion de las estadisticas finales.
 mostrarEstadisticasFinales PROC
 
     push ax
@@ -3155,6 +3318,7 @@ mostrarEstadisticasFinales PROC
 
     mov bx, 2
 
+; Muestra primer jugador final.
 mostrarPrimerJugadorFinal:
 
     call mostrarEstadisticasJugador
@@ -3171,6 +3335,7 @@ mostrarPrimerJugadorFinal:
 
     call mostrarEstadisticasJugador
 
+; Termina mostrar estadisticas finales.
 finMostrarEstadisticasFinales:
 
     pop bx
@@ -3180,6 +3345,7 @@ finMostrarEstadisticasFinales:
 
 mostrarEstadisticasFinales ENDP
 
+; Imprime el encabezado de la pantalla de resultados.
 mostrarEncabezadoEstadisticas PROC
 
     push ax
@@ -3189,11 +3355,11 @@ mostrarEncabezadoEstadisticas PROC
 
     lea dx, mensajeEstadisticasFinales
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     lea dx, mensajeModalidadFinal
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     lea dx, textoMaquinaJugador
 
@@ -3202,14 +3368,15 @@ mostrarEncabezadoEstadisticas PROC
 
     lea dx, textoJugadorJugador
 
+; Imprime modalidad final.
 imprimirModalidadFinal:
 
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     lea dx, mensajeJugadorActual
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     lea dx, nickname1
 
@@ -3218,6 +3385,7 @@ imprimirModalidadFinal:
 
     lea dx, nickname2
 
+; Imprime nickname final.
 imprimirNicknameFinal:
 
     call imprimirNickname
@@ -3229,13 +3397,14 @@ imprimirNicknameFinal:
 
 mostrarEncabezadoEstadisticas ENDP
 
+; Imprime un dato numerico de las estadisticas.
 imprimirDatoEstadistico PROC
 
     ; DX contiene el mensaje y AX el valor sin signo de 16 bits
     push ax
 
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     pop ax
 
@@ -3245,6 +3414,7 @@ imprimirDatoEstadistico PROC
 
 imprimirDatoEstadistico ENDP
 
+; Presenta los resultados individuales del jugador.
 mostrarEstadisticasJugador PROC
 
     push ax
@@ -3260,6 +3430,7 @@ mostrarEstadisticasJugador PROC
 
     mov ax, puntajeJugador2
 
+; Imprime puntaje final.
 imprimirPuntajeFinal:
 
     lea dx, mensajePuntajeFinal
@@ -3273,6 +3444,7 @@ imprimirPuntajeFinal:
 
     mov al, palabrasAdivinadas2
 
+; Imprime palabras finales.
 imprimirPalabrasFinales:
 
     lea dx, mensajePalabrasAdivinadas
@@ -3286,6 +3458,7 @@ imprimirPalabrasFinales:
 
     mov al, rondasJugadas2
 
+; Imprime rondas finales.
 imprimirRondasFinales:
 
     ; Conservar la cantidad para decidir si hay una pagina de historial
@@ -3300,6 +3473,7 @@ imprimirRondasFinales:
 
     mov ax, erroresTotales2
 
+; Imprime errores finales.
 imprimirErroresFinales:
 
     lea dx, mensajeErroresTotales
@@ -3316,11 +3490,13 @@ imprimirErroresFinales:
 
     mov al, victoriasRendicion2
 
+; Imprime rendiciones finales.
 imprimirRendicionesFinales:
 
     lea dx, mensajeVictoriasRendicion
     call imprimirDatoEstadistico
 
+; Muestra resultado jugador final.
 mostrarResultadoJugadorFinal:
 
     call mostrarResultadoFinal
@@ -3332,6 +3508,7 @@ mostrarResultadoJugadorFinal:
     call esperarTecla
     call mostrarHistorialEstadisticas
 
+; Termina mostrar estadisticas jugador.
 finMostrarEstadisticasJugador:
 
     pop dx
@@ -3342,6 +3519,7 @@ finMostrarEstadisticasJugador:
 
 mostrarEstadisticasJugador ENDP
 
+; Presenta el resultado final segun la modalidad.
 mostrarResultadoFinal PROC
 
     push ax
@@ -3352,7 +3530,7 @@ mostrarResultadoFinal PROC
 
     lea dx, mensajeUltimaRonda
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     lea dx, textoSinRondas
 
@@ -3366,7 +3544,7 @@ mostrarResultadoFinal PROC
 
     lea dx, textoPerdedor
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     cmp ultimoResultadoMaquina, 3
     jne finMostrarResultadoFinal
@@ -3374,11 +3552,12 @@ mostrarResultadoFinal PROC
     lea dx, textoPorRendicion
     jmp imprimirResultadoFinal
 
+; Prepara resultado final multijugador.
 resultadoFinalMultijugador:
 
     lea dx, mensajeResultadoPuntaje
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     mov ax, puntajeJugador1
     cmp ax, puntajeJugador2
@@ -3390,30 +3569,36 @@ resultadoFinalMultijugador:
 
     jmp resultadoFinalPerdedor
 
+; Identifica mayor puntaje jugador 1.
 mayorPuntajeJugador1:
 
     cmp bx, 1
     je resultadoFinalGanador
 
+; Prepara resultado final perdedor.
 resultadoFinalPerdedor:
 
     lea dx, textoPerdedor
     jmp imprimirResultadoFinal
 
+; Prepara resultado final ganador.
 resultadoFinalGanador:
 
     lea dx, textoGanador
     jmp imprimirResultadoFinal
 
+; Prepara resultado final empate.
 resultadoFinalEmpate:
 
     lea dx, textoEmpate
 
+; Imprime resultado final.
 imprimirResultadoFinal:
 
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
+; Termina mostrar resultado final.
 finMostrarResultadoFinal:
 
     pop dx
@@ -3423,6 +3608,7 @@ finMostrarResultadoFinal:
 
 mostrarResultadoFinal ENDP
 
+; Informa si una ronda quedo sin completar.
 mostrarRondaInconclusa PROC
 
     push ax
@@ -3442,7 +3628,7 @@ mostrarRondaInconclusa PROC
 
     lea dx, mensajeRondaInconclusa
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     lea dx, nickname1
 
@@ -3451,14 +3637,16 @@ mostrarRondaInconclusa PROC
 
     lea dx, nickname2
 
+; Imprime jugador inconcluso.
 imprimirJugadorInconcluso:
 
     call imprimirNickname
 
     lea dx, mensajeNoContabilizada
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
+; Termina mostrar ronda inconclusa.
 finMostrarRondaInconclusa:
 
     pop dx
@@ -3468,6 +3656,7 @@ finMostrarRondaInconclusa:
 
 mostrarRondaInconclusa ENDP
 
+; Muestra los errores registrados por ronda.
 mostrarHistorialEstadisticas PROC
 
     push ax
@@ -3488,6 +3677,7 @@ mostrarHistorialEstadisticas PROC
     lea si, historialErrores2
     mov cl, rondasJugadas2
 
+; Limita historial final.
 limitarHistorialFinal:
 
     ; Cada arreglo tiene espacio para 27 rondas como maximo
@@ -3496,6 +3686,7 @@ limitarHistorialFinal:
 
     mov cx, 27
 
+; Comprueba historial final.
 comprobarHistorialFinal:
 
     cmp cx, 0
@@ -3503,26 +3694,29 @@ comprobarHistorialFinal:
 
     jmp finMostrarHistorialEstadisticas
 
+; Inicia historial final.
 iniciarHistorialFinal:
 
     mov di, 0
 
+; Inicia pagina historial final.
 paginaHistorialFinal:
 
     call mostrarEncabezadoEstadisticas
 
     lea dx, mensajeHistorialFinal
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     ; Diez registros por pagina para mantener visible toda la informacion
     mov bp, 10
 
+; Imprime ronda historial.
 imprimirRondaHistorial:
 
     lea dx, mensajeRondaHistorial
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     mov ax, di
     inc ax
@@ -3530,7 +3724,7 @@ imprimirRondaHistorial:
 
     lea dx, textoSeparadorErrores
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     mov al, [si]
     mov ah, 0
@@ -3547,6 +3741,7 @@ imprimirRondaHistorial:
     call esperarTecla
     jmp paginaHistorialFinal
 
+; Termina mostrar historial estadisticas.
 finMostrarHistorialEstadisticas:
 
     pop bp
@@ -3560,10 +3755,11 @@ finMostrarHistorialEstadisticas:
 
 mostrarHistorialEstadisticas ENDP
 
-;--------------------
+;====================
 ;10. Menu de acciones
-;--------------------
+;====================
 
+; Imprime las opciones disponibles durante el juego.
 mostrarMenuAcciones PROC
 
     push ax
@@ -3571,7 +3767,7 @@ mostrarMenuAcciones PROC
 
     lea dx, mensajeOpcionComodin
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     pop dx
     pop ax
@@ -3580,6 +3776,7 @@ mostrarMenuAcciones PROC
 
 mostrarMenuAcciones ENDP
 
+; Solicita confirmacion antes de ejecutar una accion.
 confirmarAccion PROC
 
     push ax
@@ -3589,6 +3786,7 @@ confirmarAccion PROC
     ; DX contiene el mensaje de la accion
     mov bx, dx
 
+; Vuelve a solicitar confirmacion accion.
 repetirConfirmacionAccion:
 
     ; La confirmacion tiene su propia pantalla, tambien al reintentar
@@ -3597,11 +3795,11 @@ repetirConfirmacionAccion:
 
     mov dx, bx
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     lea dx, mensajeConfirmarAccion
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     call leerOpcionTeclado
 
@@ -3614,6 +3812,7 @@ repetirConfirmacionAccion:
     call mostrarErrorOpcion
     jmp repetirConfirmacionAccion
 
+; Procesa accion confirmada.
 accionConfirmada:
 
     pop dx
@@ -3624,6 +3823,7 @@ accionConfirmada:
     stc
     ret
 
+; Procesa accion cancelada.
 accionCancelada:
 
     pop dx
@@ -3636,6 +3836,7 @@ accionCancelada:
 
 confirmarAccion ENDP
 
+; Registra la rendicion como resultado de la ronda.
 rendirse PROC
 
     ; El cierre de derrota conserva errores y registra la ronda una sola vez
@@ -3645,6 +3846,7 @@ rendirse PROC
 
 rendirse ENDP
 
+; Presenta el mensaje de rendicion.
 mostrarRendicion PROC
 
     push ax
@@ -3655,14 +3857,14 @@ mostrarRendicion PROC
 
     lea dx, mensajeRendicion
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     cmp modalidad, 2
     jne finMostrarRendicion
 
     lea dx, mensajeGanadorRendicion
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     cmp ganadorRonda, 1
     je ganadorRendicionJugador1
@@ -3670,14 +3872,17 @@ mostrarRendicion PROC
     lea dx, nickname2
     jmp imprimirGanadorRendicion
 
+; Identifica ganador rendicion jugador 1.
 ganadorRendicionJugador1:
 
     lea dx, nickname1
 
+; Imprime ganador rendicion.
 imprimirGanadorRendicion:
 
     call imprimirNickname
 
+; Termina mostrar rendicion.
 finMostrarRendicion:
 
     pop dx
@@ -3687,6 +3892,7 @@ finMostrarRendicion:
 
 mostrarRendicion ENDP
 
+; Restablece la configuracion y estadisticas sin reutilizar palabras.
 reiniciarJuego PROC
 
     push si
@@ -3704,6 +3910,7 @@ reiniciarJuego PROC
 
     mov si, 0
 
+; Limpia nicknames.
 limpiarNicknames:
 
     mov nickname1[si+2], 0
@@ -3734,6 +3941,7 @@ limpiarNicknames:
 
     mov si, 0
 
+; Limpia letras juego.
 limpiarLetrasJuego:
 
     mov letrasUsadas[si], 0
@@ -3746,6 +3954,7 @@ limpiarLetrasJuego:
     ; Limpiar la palabra anterior sin utilizar su direccion
     mov si, 0
 
+; Limpia palabras juego.
 limpiarPalabrasJuego:
 
     mov palabraSecreta[si], 0
@@ -3778,6 +3987,7 @@ limpiarPalabrasJuego:
 
     mov si, 0
 
+; Limpia historial juego.
 limpiarHistorialJuego:
 
     mov historialErrores1[si], 0
@@ -3795,19 +4005,13 @@ limpiarHistorialJuego:
 
 reiniciarJuego ENDP
 
-;--------------------------------
+;===============================
 ;11. Manejo de archivos externos
-;--------------------------------
+;===============================
 
-; Se eligen archivos para separar los datos del codigo y permitir
-; revisar las 27 palabras sin recompilar. Un teclado virtual no carga
-; un banco persistente; el teclado fisico se conserva para las letras
-; y las palabras secretas de Jugador vs Jugador. No hay temporizador.
+; Los TXT separan las palabras del codigo y permiten editarlas sin recompilar.
 
-; Entrada: DS inicializado. Salida: CF = 0 si todo el banco es valido;
-; CF = 1 si se mostro un error. Conserva AX, BX, CX, DX, SI y DI.
-; Se carga solo al arrancar: reiniciarJuego conserva este banco y las
-; marcas de palabras utilizadas. No se altera el ingreso multijugador.
+; Carga los nueve TXT al iniciar; CF indica error y conserva el banco al reiniciar.
 cargarBancoPalabras PROC
 
     push ax
@@ -3819,6 +4023,7 @@ cargarBancoPalabras PROC
 
     mov si, 0
 
+; Carga siguiente archivo.
 cargarSiguienteArchivo:
 
     ; SI = indice de archivo (0..8); BX = indice de tabla de offsets.
@@ -3844,6 +4049,7 @@ cargarSiguienteArchivo:
 
     jmp mostrarFalloCargaBanco
 
+; Comprueba palabras repetidas.
 comprobarPalabrasRepetidas:
 
     ; Las marcas existentes identifican posiciones. Rechazar textos
@@ -3851,6 +4057,7 @@ comprobarPalabrasRepetidas:
     call validarPalabrasArchivo
     jnc continuarCargaArchivos
 
+; Muestra fallo carga banco.
 mostrarFalloCargaBanco:
 
     call mostrarErrorArchivo
@@ -3865,6 +4072,7 @@ mostrarFalloCargaBanco:
     stc
     ret
 
+; Continua carga archivos.
 continuarCargaArchivos:
 
     ; Un punto por archivo validado, sin alterar el indice.
@@ -3873,7 +4081,7 @@ continuarCargaArchivos:
     push si
     mov dl, '.'
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
     pop si
     pop dx
     pop ax
@@ -3883,6 +4091,7 @@ continuarCargaArchivos:
 
     jmp cargarSiguienteArchivo
 
+; Devuelve exito tras cargar los nueve archivos.
 bancoArchivosCompleto:
 
     pop di
@@ -3897,10 +4106,7 @@ bancoArchivosCompleto:
 
 cargarBancoPalabras ENDP
 
-; Abre un TXT, acumula sus bytes, lo cierra y valida su contenido.
-; Entrada: nombreArchivoActual ASCIZ, limites e indiceTablaArchivo.
-; Salida: CF = 0 cargado; CF = 1 error descrito en motivoErrorArchivo.
-; Conserva AX, BX, CX y DX; los otros procedimientos conservan SI/DI.
+; Abre, lee, cierra y valida un TXT; CF indica error.
 cargarArchivoPalabras PROC
 
     push ax
@@ -3914,13 +4120,10 @@ cargarArchivoPalabras PROC
     mov codigoErrorArchivo, 0
     mov archivoAbierto, 0
 
-    ; INT 21h / AH = 3Dh abre un archivo EXISTENTE.
-    ; AL = 0: solo lectura; DS:DX apunta a la ruta terminada en cero.
-    ; CF = 0: AX contiene el manejador. CF = 1: AX es codigo de error.
-    ; Se consulta CF inmediatamente, antes de modificar las banderas.
+    ; DOS 3Dh abre el TXT en lectura; AX devuelve el manejador o error si CF=1.
     mov dx, nombreArchivoActual
     mov ax, 3D00h
-    int 21h
+    int 21h ; DOS: abre el archivo y devuelve su manejador.
     jnc archivoListoParaLeer
 
     mov codigoErrorArchivo, ax
@@ -3932,26 +4135,25 @@ cargarArchivoPalabras PROC
 
     lea dx, mensajeArchivoApertura
 
+; Guarda error apertura.
 guardarErrorApertura:
 
     mov motivoErrorArchivo, dx
     jmp devolverErrorCarga
 
+; Prepara la lectura del archivo abierto.
 archivoListoParaLeer:
 
     mov manejadorArchivo, ax
     mov archivoAbierto, 1
 
-    ; Medir y volver al inicio ANTES de leer. En Emu8086 4.05 se
-    ; observo AX = 20 al pedir 43 bytes de un TXT real de 19 bytes:
-    ; devolvia los 19 bytes y contaba un NUL ajeno al archivo.
-    ; Pedir exactamente los bytes pendientes evita esa lectura fuera
-    ; del EOF y permite seguir rechazando cualquier NUL real del TXT.
+    ; Mide el TXT antes de leer para evitar bytes adicionales de Emu8086.
     call medirArchivoPalabras
     jnc leerBloqueArchivo
 
     jmp terminarLecturaArchivo
 
+; Lee bloque archivo.
 leerBloqueArchivo:
 
     ; Leer exactamente el tamano medido, sin reintentos ni lectura EOF.
@@ -3959,12 +4161,13 @@ leerBloqueArchivo:
     mov cx, tamanoArchivo
     lea dx, bufferArchivo
     mov ah, 3Fh
-    int 21h
+    int 21h ; DOS: lee CX bytes al buffer DS:DX.
     jnc comprobarBytesLeidos
 
     mov codigoErrorArchivo, ax
     jmp registrarErrorLectura
 
+; Comprueba bytes leidos.
 comprobarBytesLeidos:
 
     cmp ax, tamanoArchivo
@@ -3972,21 +4175,21 @@ comprobarBytesLeidos:
     mov bytesArchivo, ax
     jmp terminarLecturaArchivo
 
+; Registra error lectura.
 registrarErrorLectura:
 
     mov motivoErrorArchivo, OFFSET mensajeArchivoLectura
 
+; Termina lectura archivo.
 terminarLecturaArchivo:
 
-    ; Toda ruta posterior a una apertura exitosa pasa por este cierre,
-    ; incluidos lectura fallida, archivo vacio y exceso de capacidad.
-    ; El analizador se ejecuta despues de cerrar: un dato invalido no
-    ; puede dejar un manejador abierto ni habilitar el juego.
+    ; Cierra el archivo incluso si falla la lectura, antes de validar los datos.
     call cerrarArchivoPalabras
     jnc comprobarResultadoLectura
 
     jmp devolverErrorCarga
 
+; Comprueba resultado lectura.
 comprobarResultadoLectura:
 
     cmp motivoErrorArchivo, 0
@@ -3994,11 +4197,13 @@ comprobarResultadoLectura:
 
     jmp devolverErrorCarga
 
+; Analiza datos archivo.
 analizarDatosArchivo:
 
     call procesarArchivoPalabras
     jnc devolverCargaCorrecta
 
+; Devuelve error carga.
 devolverErrorCarga:
 
     pop dx
@@ -4009,6 +4214,7 @@ devolverErrorCarga:
     stc
     ret
 
+; Devuelve carga correcta.
 devolverCargaCorrecta:
 
     pop dx
@@ -4021,16 +4227,7 @@ devolverCargaCorrecta:
 
 cargarArchivoPalabras ENDP
 
-; INT 21h / AH = 42h obtiene o cambia la posicion del archivo.
-; Entrada: manejadorArchivo abierto. Conserva AX, BX, CX y DX.
-; AL = 2, CX:DX = 0: posicionarse al final devuelve el tamano DX:AX.
-; AL = 0, CX:DX = 0: volver al inicio debe devolver DX:AX = 0.
-; En ambas llamadas BX = manejador; CF = 1 indica error DOS en AX.
-; Se comprueban las DOS mitades del tamano antes de usar la palabra
-; baja: archivos >= 65536 bytes no pueden confundirse con uno pequeno.
-; Salida: CF = 0 y tamanoArchivo entre 1 y 42; CF = 1 con motivo.
-; El llamador realiza el cierre tanto si falla esta medicion como si
-; falla la lectura. Ningun dato se analiza con el archivo abierto.
+; DOS 42h mide el archivo (DX:AX) y vuelve al inicio; CF indica error.
 medirArchivoPalabras PROC
 
     push ax
@@ -4042,11 +4239,12 @@ medirArchivoPalabras PROC
     mov cx, 0
     mov dx, 0
     mov ax, 4202h
-    int 21h
+    int 21h ; DOS: cambia o consulta la posicion del archivo.
     jnc validarTamanoArchivo
 
     jmp errorPosicionArchivo
 
+; Valida tamano archivo.
 validarTamanoArchivo:
 
     cmp dx, 0
@@ -4066,15 +4264,17 @@ validarTamanoArchivo:
     mov cx, 0
     mov dx, 0
     mov ax, 4200h
-    int 21h
+    int 21h ; DOS: cambia o consulta la posicion del archivo.
     jnc comprobarInicioArchivo
 
+; Registra error posicion archivo.
 errorPosicionArchivo:
 
     mov codigoErrorArchivo, ax
     mov motivoErrorArchivo, OFFSET mensajeArchivoPosicion
     jmp devolverErrorMedicion
 
+; Comprueba inicio archivo.
 comprobarInicioArchivo:
 
     cmp dx, 0
@@ -4091,6 +4291,7 @@ comprobarInicioArchivo:
     clc
     ret
 
+; Detecta inicio archivo incorrecto.
 inicioArchivoIncorrecto:
 
     ; CF estaba limpio, pero la posicion devuelta no es el inicio.
@@ -4098,15 +4299,18 @@ inicioArchivoIncorrecto:
     mov motivoErrorArchivo, OFFSET mensajeArchivoPosicion
     jmp devolverErrorMedicion
 
+; Tamano archivo excesivo.
 tamanoArchivoExcesivo:
 
     mov motivoErrorArchivo, OFFSET mensajeArchivoGrande
     jmp devolverErrorMedicion
 
+; Tamano archivo vacio.
 tamanoArchivoVacio:
 
     mov motivoErrorArchivo, OFFSET mensajeArchivoVacio
 
+; Devuelve error medicion.
 devolverErrorMedicion:
 
     pop dx
@@ -4119,12 +4323,7 @@ devolverErrorMedicion:
 
 medirArchivoPalabras ENDP
 
-; INT 21h / AH = 3Eh cierra el manejador recibido en BX.
-; CF = 0: cierre correcto (AX no se usa); CF = 1: AX = error DOS.
-; Entrada: archivoAbierto y manejadorArchivo. Conserva AX y BX.
-; Salida: CF = 0 cerrado; CF = 1 error. Si DOS rechaza el cierre,
-; se mantiene la marca, se aborta y AH = 4Ch libera los recursos del
-; proceso. Nunca se intenta continuar ni abrir el siguiente archivo.
+; DOS 3Eh cierra el manejador BX; CF indica error.
 cerrarArchivoPalabras PROC
 
     push ax
@@ -4135,7 +4334,7 @@ cerrarArchivoPalabras PROC
 
     mov bx, manejadorArchivo
     mov ah, 3Eh
-    int 21h
+    int 21h ; DOS: cierra el manejador BX.
     jnc marcarArchivoCerrado
 
     mov codigoErrorArchivo, ax
@@ -4147,10 +4346,12 @@ cerrarArchivoPalabras PROC
     stc
     ret
 
+; Marca archivo cerrado.
 marcarArchivoCerrado:
 
     mov archivoAbierto, 0
 
+; Cierre archivo correcto.
 cierreArchivoCorrecto:
 
     pop bx
@@ -4161,12 +4362,7 @@ cierreArchivoCorrecto:
 
 cerrarArchivoPalabras ENDP
 
-; Convierte bytes del TXT en tres cadenas terminadas en cero.
-; SI recorre solo [0, bytesArchivo); DI apunta al espacio de 13 bytes
-; de la palabra actual; BX recorre las entradas DW de tablaPalabras.
-; DL cuenta letras de la linea (0..12); DH cuenta palabras (0..3).
-; No se usan LODSB/STOSB ni ES: todas las direcciones dependen de DS.
-; Salida: CF = 0 valido; CF = 1 invalido. Conserva los seis registros.
+; Separa tres palabras: SI recorre bytes, DI guarda letras, DL cuenta letras y DH palabras.
 procesarArchivoPalabras PROC
 
     push ax
@@ -4181,6 +4377,7 @@ procesarArchivoPalabras PROC
     mov di, tablaPalabras[bx]
     mov dx, 0
 
+; Examina byte archivo.
 examinarByteArchivo:
 
     cmp si, bytesArchivo
@@ -4192,6 +4389,7 @@ examinarByteArchivo:
 
     jmp comprobarTresPalabras
 
+; Obtiene byte archivo.
 obtenerByteArchivo:
 
     mov al, bufferArchivo[si]
@@ -4206,6 +4404,7 @@ obtenerByteArchivo:
 
     jmp rechazarDatosArchivo
 
+; Comprueba pareja CRLF.
 comprobarParejaCRLF:
 
     cmp bufferArchivo[si], 0Ah
@@ -4213,11 +4412,13 @@ comprobarParejaCRLF:
 
     jmp rechazarDatosArchivo
 
+; Consume pareja CRLF.
 consumirParejaCRLF:
 
     inc si
     jmp completarPalabraArchivo
 
+; Comprueba salto LF.
 comprobarSaltoLF:
 
     cmp al, 0Ah
@@ -4229,6 +4430,7 @@ comprobarSaltoLF:
 
     jmp rechazarDatosArchivo
 
+; Comprueba letra archivo.
 comprobarLetraArchivo:
 
     ; Solo ASCII A-Z: no espacios, minusculas, tildes, N con tilde,
@@ -4238,6 +4440,7 @@ comprobarLetraArchivo:
 
     jmp rechazarDatosArchivo
 
+; Comprueba limite alfabeto.
 comprobarLimiteAlfabeto:
 
     cmp al, 'Z'
@@ -4245,6 +4448,7 @@ comprobarLimiteAlfabeto:
 
     jmp rechazarDatosArchivo
 
+; Comprueba longitud archivo.
 comprobarLongitudArchivo:
 
     ; Validar ANTES de escribir. Los limites de la tabla son <= 12,
@@ -4254,6 +4458,7 @@ comprobarLongitudArchivo:
 
     jmp rechazarDatosArchivo
 
+; Guarda letra archivo.
 guardarLetraArchivo:
 
     mov [di], al
@@ -4261,6 +4466,7 @@ guardarLetraArchivo:
     inc dl
     jmp examinarByteArchivo
 
+; Completar palabra archivo.
 completarPalabraArchivo:
 
     ; Esto tambien rechaza lineas vacias y saltos de linea sobrantes.
@@ -4269,6 +4475,7 @@ completarPalabraArchivo:
 
     jmp rechazarDatosArchivo
 
+; Comprueba cantidad palabras.
 comprobarCantidadPalabras:
 
     cmp dh, 3
@@ -4276,6 +4483,7 @@ comprobarCantidadPalabras:
 
     jmp rechazarDatosArchivo
 
+; Termina cadena archivo.
 terminarCadenaArchivo:
 
     mov byte ptr [di], 0
@@ -4290,15 +4498,18 @@ terminarCadenaArchivo:
     add bx, 2
     mov di, tablaPalabras[bx]
 
+; Continua analisis archivo.
 continuarAnalisisArchivo:
 
     jmp examinarByteArchivo
 
+; Comprueba tres palabras.
 comprobarTresPalabras:
 
     cmp dh, 3
     je datosArchivoCorrectos
 
+; Rechaza datos archivo.
 rechazarDatosArchivo:
 
     mov motivoErrorArchivo, OFFSET mensajeArchivoInvalido
@@ -4313,6 +4524,7 @@ rechazarDatosArchivo:
     stc
     ret
 
+; Devuelve una validacion exitosa.
 datosArchivoCorrectos:
 
     pop di
@@ -4327,12 +4539,7 @@ datosArchivoCorrectos:
 
 procesarArchivoPalabras ENDP
 
-; Compara las tres palabras recien cargadas con todas las anteriores.
-; Se llama con el archivo cerrado y sus tres cadenas ya validadas.
-; SI y DI son indices pares de tablaPalabras; nunca se consultan las
-; entradas de archivos posteriores. La comparacion incluye el cero.
-; CF = 1 si hay textos iguales; CF = 0 si todos son distintos.
-; Conserva AX, BX, CX, DX, SI y DI, incluidas las dos salidas del bucle.
+; Compara las palabras nuevas con las anteriores; CF=1 si hay duplicados.
 validarPalabrasArchivo PROC
 
     push ax
@@ -4345,10 +4552,12 @@ validarPalabrasArchivo PROC
     mov si, indiceTablaArchivo
     mov cx, 3
 
+; Comprueba siguiente palabra archivo.
 comprobarSiguientePalabraArchivo:
 
     mov di, 0
 
+; Compara con palabras anteriores.
 compararConPalabrasAnteriores:
 
     cmp di, si
@@ -4365,6 +4574,7 @@ compararConPalabrasAnteriores:
     push cx
     mov cx, 13
 
+; Compara letras archivo.
 compararLetrasArchivo:
 
     mov al, [si]
@@ -4384,6 +4594,7 @@ compararLetrasArchivo:
     mov motivoErrorArchivo, OFFSET mensajeArchivoInvalido
     jmp finalizarValidacionError
 
+; Continua la comparacion con otra palabra.
 palabrasArchivoDistintas:
 
     pop cx
@@ -4392,6 +4603,7 @@ palabrasArchivoDistintas:
     add di, 2
     jmp compararConPalabrasAnteriores
 
+; Avanza a la siguiente palabra nueva.
 palabraArchivoUnica:
 
     add si, 2
@@ -4407,6 +4619,7 @@ palabraArchivoUnica:
     clc
     ret
 
+; Marca un error por palabras duplicadas.
 palabrasArchivoIguales:
 
     pop cx
@@ -4414,6 +4627,7 @@ palabrasArchivoIguales:
     pop si
     mov motivoErrorArchivo, OFFSET mensajeArchivoRepetido
 
+; Finaliza validacion error.
 finalizarValidacionError:
 
     pop di
@@ -4428,9 +4642,7 @@ finalizarValidacionError:
 
 validarPalabrasArchivo ENDP
 
-; Muestra la ruta ASCIZ byte por byte (AH = 02h), porque AH = 09h
-; requiere '$'. El motivo si es una cadena con '$'. Si una llamada
-; DOS fallo, se imprime ademas su codigo numerico usando el modulo 9.
+; Imprime la ruta byte a byte, el motivo y el codigo DOS si corresponde.
 mostrarErrorArchivo PROC
 
     push ax
@@ -4439,10 +4651,11 @@ mostrarErrorArchivo PROC
 
     lea dx, mensajeErrorArchivo
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     mov si, nombreArchivoActual
 
+; Imprime nombre archivo.
 imprimirNombreArchivo:
 
     mov dl, [si]
@@ -4450,30 +4663,32 @@ imprimirNombreArchivo:
     je imprimirMotivoArchivo
 
     mov ah, 02h
-    int 21h
+    int 21h ; DOS: imprime el caracter de DL.
     inc si
     jmp imprimirNombreArchivo
 
+; Imprime motivo archivo.
 imprimirMotivoArchivo:
 
     mov dx, motivoErrorArchivo
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     cmp codigoErrorArchivo, 0
     je imprimirCargaCancelada
 
     lea dx, mensajeCodigoArchivo
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
     mov ax, codigoErrorArchivo
     call imprimirNumero
 
+; Imprime carga cancelada.
 imprimirCargaCancelada:
 
     lea dx, mensajeCargaCancelada
     mov ah, 09h
-    int 21h
+    int 21h ; DOS: imprime la cadena DS:DX terminada en $.
 
     pop si
     pop dx
