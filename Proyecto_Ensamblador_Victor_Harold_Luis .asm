@@ -529,18 +529,24 @@ indiceTablaArchivo DW 0
 manejadorArchivo DW 0
 archivoAbierto DB 0
 bytesArchivo DW 0
+tamanoArchivo DW 0
 motivoErrorArchivo DW 0
 codigoErrorArchivo DW 0
 
 ; Maximo valido: 3 * (12 letras + CR + LF) = 42 bytes.
-; El byte 43 solo permite detectar exceso; nunca se interpreta.
-; Las lecturas parciales se acumulan hasta AX = 0 (EOF real).
+; Se conserva la reserva de 43 bytes; se escriben como maximo 42.
+; El tamano real se obtiene con AH = 42h y limita cada lectura.
+; Nunca se pide leer mas alla del EOF: Emu8086 4.05 puede contar un
+; byte NUL adicional cuando CX supera los bytes restantes.
 bufferArchivo DB 43 DUP(0)
+
+mensajeInicioCarga DB 0Dh, 0Ah, "Cargando banco de palabras: $"
 
 mensajeErrorArchivo DB 0Dh, 0Ah, "Error en archivo: $"
 mensajeArchivoFaltante DB 0Dh, 0Ah, "No existe el archivo o su ruta.$"
 mensajeArchivoApertura DB 0Dh, 0Ah, "No se pudo abrir el archivo para lectura.$"
-mensajeArchivoLectura DB 0Dh, 0Ah, "Error de lectura o cantidad de bytes incorrecta.$"
+mensajeArchivoLectura DB 0Dh, 0Ah, "Lectura incompleta o cantidad de bytes incorrecta.$"
+mensajeArchivoPosicion DB 0Dh, 0Ah, "No se pudo consultar o restablecer la posicion del archivo.$"
 mensajeArchivoCierre DB 0Dh, 0Ah, "No se pudo cerrar el archivo.$"
 mensajeArchivoVacio DB 0Dh, 0Ah, "El archivo esta vacio.$"
 mensajeArchivoGrande DB 0Dh, 0Ah, "El archivo excede el limite de 42 bytes.$"
@@ -559,6 +565,9 @@ main proc
 
     ; Cargar y validar los nueve archivos una sola vez por ejecucion.
     ; No se llega al menu con un banco vacio, parcial o invalido.
+    lea dx, mensajeInicioCarga
+    mov ah, 09h
+    int 21h
     call cargarBancoPalabras
     jnc bancoPalabrasCargado
 
@@ -3858,6 +3867,16 @@ mostrarFalloCargaBanco:
 
 continuarCargaArchivos:
 
+    ; Un punto por archivo validado, sin alterar el indice.
+    push ax
+    push dx
+    push si
+    mov dl, '.'
+    mov ah, 02h
+    int 21h
+    pop si
+    pop dx
+    pop ax
     inc si
     cmp si, 9
     jae bancoArchivosCompleto
@@ -3890,6 +3909,7 @@ cargarArchivoPalabras PROC
     push dx
 
     mov bytesArchivo, 0
+    mov tamanoArchivo, 0
     mov motivoErrorArchivo, 0
     mov codigoErrorArchivo, 0
     mov archivoAbierto, 0
@@ -3922,18 +3942,22 @@ archivoListoParaLeer:
     mov manejadorArchivo, ax
     mov archivoAbierto, 1
 
+    ; Medir y volver al inicio ANTES de leer. En Emu8086 4.05 se
+    ; observo AX = 20 al pedir 43 bytes de un TXT real de 19 bytes:
+    ; devolvia los 19 bytes y contaba un NUL ajeno al archivo.
+    ; Pedir exactamente los bytes pendientes evita esa lectura fuera
+    ; del EOF y permite seguir rechazando cualquier NUL real del TXT.
+    call medirArchivoPalabras
+    jnc leerBloqueArchivo
+
+    jmp terminarLecturaArchivo
+
 leerBloqueArchivo:
 
-    ; INT 21h / AH = 3Fh lee desde la posicion actual del archivo.
-    ; BX = manejador; CX = capacidad restante; DS:DX = zona libre.
-    ; CF = 0: AX = bytes efectivamente leidos (puede ser menor que CX).
-    ; AX = 0 indica EOF. Una lectura parcial NO basta para asumir EOF.
-    ; CF = 1: AX = error DOS; no se interpreta el contenido del buffer.
+    ; Leer exactamente el tamano medido, sin reintentos ni lectura EOF.
     mov bx, manejadorArchivo
-    mov cx, 43
-    sub cx, bytesArchivo
+    mov cx, tamanoArchivo
     lea dx, bufferArchivo
-    add dx, bytesArchivo
     mov ah, 3Fh
     int 21h
     jnc comprobarBytesLeidos
@@ -3943,35 +3967,14 @@ leerBloqueArchivo:
 
 comprobarBytesLeidos:
 
-    ; DOS no debe entregar mas bytes que los solicitados en CX.
-    cmp ax, cx
-    jbe cantidadLeidaValida
+    cmp ax, tamanoArchivo
+    jne registrarErrorLectura
+    mov bytesArchivo, ax
+    jmp terminarLecturaArchivo
 
 registrarErrorLectura:
 
     mov motivoErrorArchivo, OFFSET mensajeArchivoLectura
-    jmp terminarLecturaArchivo
-
-cantidadLeidaValida:
-
-    cmp ax, 0
-    je finDatosArchivo
-
-    add bytesArchivo, ax
-    cmp bytesArchivo, 43
-    jb leerBloqueArchivo
-
-    ; Hay al menos 43 bytes: ningun archivo valido puede ser tan grande.
-    ; No se solicita otra lectura con capacidad cero ni se escribe fuera.
-    mov motivoErrorArchivo, OFFSET mensajeArchivoGrande
-    jmp terminarLecturaArchivo
-
-finDatosArchivo:
-
-    cmp bytesArchivo, 0
-    jne terminarLecturaArchivo
-
-    mov motivoErrorArchivo, OFFSET mensajeArchivoVacio
 
 terminarLecturaArchivo:
 
@@ -4017,6 +4020,104 @@ devolverCargaCorrecta:
     ret
 
 cargarArchivoPalabras ENDP
+
+; INT 21h / AH = 42h obtiene o cambia la posicion del archivo.
+; Entrada: manejadorArchivo abierto. Conserva AX, BX, CX y DX.
+; AL = 2, CX:DX = 0: posicionarse al final devuelve el tamano DX:AX.
+; AL = 0, CX:DX = 0: volver al inicio debe devolver DX:AX = 0.
+; En ambas llamadas BX = manejador; CF = 1 indica error DOS en AX.
+; Se comprueban las DOS mitades del tamano antes de usar la palabra
+; baja: archivos >= 65536 bytes no pueden confundirse con uno pequeno.
+; Salida: CF = 0 y tamanoArchivo entre 1 y 42; CF = 1 con motivo.
+; El llamador realiza el cierre tanto si falla esta medicion como si
+; falla la lectura. Ningun dato se analiza con el archivo abierto.
+medirArchivoPalabras PROC
+
+    push ax
+    push bx
+    push cx
+    push dx
+
+    mov bx, manejadorArchivo
+    mov cx, 0
+    mov dx, 0
+    mov ax, 4202h
+    int 21h
+    jnc validarTamanoArchivo
+
+    jmp errorPosicionArchivo
+
+validarTamanoArchivo:
+
+    cmp dx, 0
+    jne tamanoArchivoExcesivo
+
+    cmp ax, 42
+    ja tamanoArchivoExcesivo
+
+    cmp ax, 0
+    je tamanoArchivoVacio
+
+    mov tamanoArchivo, ax
+
+    ; Se recargan todos los parametros: DX acaba de contener la mitad
+    ; alta del tamano y AX el resultado, no los argumentos del servicio.
+    mov bx, manejadorArchivo
+    mov cx, 0
+    mov dx, 0
+    mov ax, 4200h
+    int 21h
+    jnc comprobarInicioArchivo
+
+errorPosicionArchivo:
+
+    mov codigoErrorArchivo, ax
+    mov motivoErrorArchivo, OFFSET mensajeArchivoPosicion
+    jmp devolverErrorMedicion
+
+comprobarInicioArchivo:
+
+    cmp dx, 0
+    jne inicioArchivoIncorrecto
+
+    cmp ax, 0
+    jne inicioArchivoIncorrecto
+
+    pop dx
+    pop cx
+    pop bx
+    pop ax
+
+    clc
+    ret
+
+inicioArchivoIncorrecto:
+
+    ; CF estaba limpio, pero la posicion devuelta no es el inicio.
+    ; No presentar AX como codigo DOS porque es una posicion.
+    mov motivoErrorArchivo, OFFSET mensajeArchivoPosicion
+    jmp devolverErrorMedicion
+
+tamanoArchivoExcesivo:
+
+    mov motivoErrorArchivo, OFFSET mensajeArchivoGrande
+    jmp devolverErrorMedicion
+
+tamanoArchivoVacio:
+
+    mov motivoErrorArchivo, OFFSET mensajeArchivoVacio
+
+devolverErrorMedicion:
+
+    pop dx
+    pop cx
+    pop bx
+    pop ax
+
+    stc
+    ret
+
+medirArchivoPalabras ENDP
 
 ; INT 21h / AH = 3Eh cierra el manejador recibido en BX.
 ; CF = 0: cierre correcto (AX no se usa); CF = 1: AX = error DOS.
@@ -4261,6 +4362,8 @@ compararConPalabrasAnteriores:
     push di
     mov si, bx
     mov di, dx
+    push cx
+    mov cx, 13
 
 compararLetrasArchivo:
 
@@ -4273,10 +4376,17 @@ compararLetrasArchivo:
 
     inc si
     inc di
-    jmp compararLetrasArchivo
+    loop compararLetrasArchivo
+    ; Una cadena sin terminador en 13 bytes es invalida.
+    pop cx
+    pop di
+    pop si
+    mov motivoErrorArchivo, OFFSET mensajeArchivoInvalido
+    jmp finalizarValidacionError
 
 palabrasArchivoDistintas:
 
+    pop cx
     pop di
     pop si
     add di, 2
@@ -4299,9 +4409,12 @@ palabraArchivoUnica:
 
 palabrasArchivoIguales:
 
+    pop cx
     pop di
     pop si
     mov motivoErrorArchivo, OFFSET mensajeArchivoRepetido
+
+finalizarValidacionError:
 
     pop di
     pop si
